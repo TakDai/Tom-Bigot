@@ -1221,29 +1221,29 @@
         <button type="button" class="modal-tab-btn" id="tabRegisterBtn">CRÉER UN COMPTE</button>
       </div>
 
-      <!-- Formulaire Connexion -->
-      <form id="formLogin" style="display:flex; flex-direction:column; gap:14px;">
+      <!-- Formulaire Connexion (Compatible Bitwarden & gestionnaires de mots de passe) -->
+      <form id="formLogin" method="POST" action="/api/chat/login" style="display:flex; flex-direction:column; gap:14px;">
         <div class="form-group">
-          <label class="form-label">Identifiant (Pseudo)</label>
-          <input type="text" id="loginUsername" class="form-input" placeholder="Votre pseudonyme" required autocomplete="username" />
+          <label class="form-label" for="loginUsername">Identifiant (Pseudo)</label>
+          <input type="text" id="loginUsername" name="username" class="form-input" placeholder="Votre pseudonyme" required autocomplete="username" />
         </div>
         <div class="form-group">
-          <label class="form-label">Mot de passe</label>
-          <input type="password" id="loginPassword" class="form-input" placeholder="••••••••" required autocomplete="current-password" />
+          <label class="form-label" for="loginPassword">Mot de passe</label>
+          <input type="password" id="loginPassword" name="password" class="form-input" placeholder="••••••••" required autocomplete="current-password" />
         </div>
         <div class="modal-error" id="loginError"></div>
         <button type="submit" class="modal-submit-btn">SE CONNECTER</button>
       </form>
 
-      <!-- Formulaire Inscription -->
-      <form id="formRegister" style="display:none; flex-direction:column; gap:14px;">
+      <!-- Formulaire Inscription (Compatible Bitwarden & gestionnaires de mots de passe) -->
+      <form id="formRegister" method="POST" action="/api/chat/register" style="display:none; flex-direction:column; gap:14px;">
         <div class="form-group">
-          <label class="form-label">Identifiant unique (Pseudo)</label>
-          <input type="text" id="regUsername" class="form-input" placeholder="Ex: Alex, CyberPilote..." minlength="2" maxlength="24" required autocomplete="username" />
+          <label class="form-label" for="regUsername">Identifiant unique (Pseudo)</label>
+          <input type="text" id="regUsername" name="username" class="form-input" placeholder="Ex: Alex, CyberPilote..." minlength="2" maxlength="24" required autocomplete="username" />
         </div>
         <div class="form-group">
-          <label class="form-label">Mot de passe</label>
-          <input type="password" id="regPassword" class="form-input" placeholder="Au moins 4 caractères" minlength="4" required autocomplete="new-password" />
+          <label class="form-label" for="regPassword">Mot de passe</label>
+          <input type="password" id="regPassword" name="password" class="form-input" placeholder="Au moins 4 caractères" minlength="4" required autocomplete="new-password" />
         </div>
         
         <!-- Choix de couleur signature Seeworld -->
@@ -1865,17 +1865,17 @@
 
           hls = new window.Hls({
             enableWorker: true,
-            lowLatencyMode: true,
+            lowLatencyMode: false,
             backBufferLength: 30,
-            liveSyncDurationCount: 2.5,
+            liveSyncDurationCount: 3,
             liveMaxLatencyDurationCount: 5,
-            maxLiveSyncPlaybackRate: 1.06,
+            maxLiveSyncPlaybackRate: 1.0,
             capLevelToPlayerSize: false,
-            maxBufferLength: 12,
-            maxMaxBufferLength: 24,
-            maxBufferHole: 0.5,
+            maxBufferLength: 10,
+            maxMaxBufferLength: 20,
+            maxBufferHole: 0.1,
             highBufferWatchdogPeriod: 2,
-            progressive: true
+            progressive: false
           });
           hls.loadSource(streamUrl);
           hls.attachMedia(video);
