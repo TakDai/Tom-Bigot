@@ -1866,6 +1866,7 @@
           hls = new window.Hls({
             enableWorker: true,
             lowLatencyMode: false,
+            liveDurationInfinity: true,
             backBufferLength: 30,
             liveSyncDurationCount: 3,
             liveMaxLatencyDurationCount: 5,
@@ -1873,8 +1874,14 @@
             capLevelToPlayerSize: false,
             maxBufferLength: 10,
             maxMaxBufferLength: 20,
+            maxBufferSize: 30 * 1000 * 1000,
             maxBufferHole: 0.1,
-            highBufferWatchdogPeriod: 2,
+            highBufferWatchdogPeriod: 1,
+            nudgeOffset: 0.1,
+            nudgeMaxRetry: 5,
+            fragLoadingTimeOut: 8000,
+            manifestLoadingTimeOut: 8000,
+            startFragPrefetch: true,
             progressive: false
           });
           hls.loadSource(streamUrl);
@@ -1899,7 +1906,7 @@
             if (hls && hls.latency !== undefined) {
               const lat = hls.latency;
               latencyBadge.textContent = lat.toFixed(1) + 's';
-              if (lat < 3.5) {
+              if (lat < 6.5) {
                 btnSyncLive.classList.remove('behind');
                 syncText.textContent = 'CALÉ DIRECT';
               } else {
@@ -2005,10 +2012,23 @@
 
       btnSyncLive.addEventListener('click', function (e) {
         e.stopPropagation();
-        if (hls && video.seekable.length > 0) {
-          video.currentTime = video.seekable.end(video.seekable.length - 1);
+        if (hls && hls.liveSyncPosition) {
+          video.currentTime = hls.liveSyncPosition;
+          video.play().catch(function() {});
+        } else if (video.seekable && video.seekable.length > 0) {
+          video.currentTime = Math.max(0, video.seekable.end(video.seekable.length - 1) - 1.5);
+          video.play().catch(function() {});
         } else {
           initHls();
+        }
+      });
+
+      // Raccrochage automatique en temps-réel lors du retour sur l'onglet (Twitch style)
+      document.addEventListener('visibilitychange', function() {
+        if (!document.hidden && hls && video && !video.paused) {
+          if (hls.liveSyncPosition && video.currentTime < hls.liveSyncPosition - 8) {
+            video.currentTime = hls.liveSyncPosition;
+          }
         }
       });
 
