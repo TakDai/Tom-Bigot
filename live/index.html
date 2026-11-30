@@ -845,7 +845,179 @@
       letter-spacing: 0.04em;
     }
     .modal-error.visible { display: block; }
-  </style><script src="/assets/hls.min.js"></script></head><body><div class="app-viewport" id="appViewport"><!-- 1. FLUX VIDÉO EN DIRECT --><main class="video-zone" id="videoZone"><video id="liveVideo" playsinline autoplay muted preload="auto"></video><!-- Vignette cinématographique --><div class="vignette"></div><!-- Écran de veille Radar Seeworld --><div class="standby-screen" id="standbyScreen"><div class="seeworld-radar"><div class="radar-circle"></div><div class="radar-circle"></div><div class="radar-dot"></div></div><div><h2 class="standby-title">EN ATTENTE DE DIFFUSION OBS</h2><p class="standby-desc">Le relais VPS est connecté. Dès que vous lancez le stream dans OBS Studio, la vidéo apparaît instantanément ici.</p></div></div><!-- HUD Haut Flottant --><header class="stream-hud-top" id="hudTop"><div class="seeworld-pill"><span class="live-dot" id="liveDot"></span><span id="liveStateLabel">DIRECT</span><span style="opacity:0.35;">&bull;</span><span id="channelTag">127IL</span><span style="opacity:0.35;">&bull;</span><span id="latencyBadge">--s</span></div><div class="top-action-cluster"><!-- Compte / Personnalisation --><button class="seeworld-pill" id="btnUserAuth" title="Compte et personnalisation"><span id="userAuthBadge"></span><span id="userAuthLabel">CONNEXION</span></button><!-- Bascule d'affichage du chat (Volet ⇋ Masqué) --><button class="seeworld-pill" id="btnToggleChatMode" title="Afficher ou replier le chat"><span id="chatModeLabel">CHAT : VOLET</span></button><!-- Bascule Transparence Overlay --><button class="seeworld-pill" id="btnToggleTransparent" title="Incrustation transparente sur la vidéo"><span id="chatTransLabel">TRANSPARENT</span></button><!-- Régie Studio --><a href="/config" target="_blank" class="seeworld-pill" title="Accéder à la régie studio"><span>RÉGIE &nearr;</span></a></div></header><!-- HUD Bas Flottant --><footer class="stream-hud-bottom" id="hudBottom"><div class="ctrl-group"><!-- Play / Pause --><button class="ctrl-btn" id="btnPlayPause" title="Lecture / Pause (Espace)"><svg id="playIcon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg></button><!-- Recalage Direct --><button class="btn-sync-live" id="btnSyncLive" title="Se recaler immédiatement sur le direct (L)"><span style="width:5px; height:5px; border-radius:50%; background:currentColor;"></span><span id="syncText">CALÉ DIRECT</span></button><!-- Volume --><div class="ctrl-group"><button class="ctrl-btn" id="btnMute" title="Activer / Couper le son (M)"><svg id="volIcon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg></button><input type="range" id="volSlider" class="vol-slider" min="0" max="1" step="0.05" value="1" title="Volume"></div></div><div class="ctrl-group"><!-- Aspect Fit / Fill --><button class="ctrl-btn" id="btnAspect" title="Adapter / Remplir l'écran (C)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18M15 3v18"></path></svg></button><!-- Picture in Picture --><button class="ctrl-btn" id="btnPip" title="Incrustation Image dans l'image (P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><rect x="12" y="10" width="8" height="6" rx="1"></rect></svg></button><!-- Plein Écran --><button class="ctrl-btn" id="btnFullscreen" title="Plein écran (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></button></div></footer></main><!-- 2. LE CHAT DU DIRECT (MODES : VOLET / TRANSPARENT / REPLIÉ SANS SUPERPOSITION) --><aside class="chat-panel" id="chatPanel"><div class="chat-header"><div class="chat-header-title"><span>CHAT</span><span style="opacity:0.5; font-size:10px;" id="chatViewersBadge">&bull; 1 EN LIGNE</span></div><div class="chat-header-controls"><!-- Bascule Transparence directe dans le chat --><button type="button" class="chat-head-btn" id="btnHeaderTransparent" title="Incrustation transparente sur la vidéo"><span id="headerTransLabel">TRANSPARENT ◩</span></button><!-- Bouton Profil / Connexion rapide --><button type="button" class="chat-head-btn" id="btnHeaderProfile" title="Votre profil"><span id="headerUserBadge"></span><span id="headerUserName">VISITEUR</span></button><!-- Replier / Masquer le chat --><button type="button" class="chat-head-btn" id="btnFoldChat" title="Replier le chat"><span>&times;</span></button></div></div><!-- Messages du chat --><div class="chat-messages" id="chatMessages"><div class="chat-welcome-card">BIENVENUE SUR LE DIRECT 127IL ! CHAT EN TEMPS RÉEL SOUVERAIN ET SANS TRACKER.</div></div><!-- Bandeau d'état connecté --><div class="chat-user-bar" id="chatUserBar" style="display:none;"><span class="user-greeting">Connecté : <strong id="barUserBadge"></strong> <strong id="barUserName"></strong></span><div style="display:flex; gap:10px;"><button type="button" class="chat-mini-action" id="btnBarProfile">Éditer</button><button type="button" class="chat-mini-action" id="btnBarLogout">Déconnexion</button></div></div><!-- Zone formulaire pour utilisateurs connectés --><form class="chat-footer" id="chatForm" style="display:none;"><div class="chat-input-row"><input type="text" id="chatInput" class="chat-input" placeholder="Envoyer un message..." maxlength="350" autocomplete="off" required><button type="submit" class="chat-send-btn"><span>ENVOYER</span></button></div></form><!-- Zone invité : incitation à la connexion --><div class="chat-guest-banner" id="chatGuestBanner"><div class="guest-banner-text">Connectez-vous pour envoyer des messages et retrouver votre couleur & badge.</div><div class="guest-btn-group"><button type="button" class="seeworld-pill btn-pill-auth" id="btnGuestLogin"><span>CONNEXION</span></button><button type="button" class="seeworld-pill btn-pill-auth" id="btnGuestRegister"><span>S'INSCRIRE</span></button></div></div></aside></div><!-- 3. MODALE D'AUTHENTIFICATION (CONNEXION & INSCRIPTION) --><div class="seeworld-modal-overlay" id="authModal"><div class="seeworld-modal-card"><div class="modal-head"><h3 class="modal-title" id="authModalTitle">ESPACE MEMBRE</h3><button type="button" class="modal-close-btn" id="btnCloseAuthModal">&times;</button></div><!-- Onglets Connexion / Inscription --><div class="modal-tabs"><button type="button" class="modal-tab-btn active" id="tabLoginBtn">SE CONNECTER</button><button type="button" class="modal-tab-btn" id="tabRegisterBtn">CRÉER UN COMPTE</button></div><!-- Formulaire Connexion --><form id="formLogin" style="display:flex; flex-direction:column; gap:14px;"><div class="form-group"><label class="form-label">Identifiant (Pseudo)</label><input type="text" id="loginUsername" class="form-input" placeholder="Votre pseudonyme" required autocomplete="username"></div><div class="form-group"><label class="form-label">Mot de passe</label><input type="password" id="loginPassword" class="form-input" placeholder="••••••••" required autocomplete="current-password"></div><div class="modal-error" id="loginError"></div><button type="submit" class="modal-submit-btn">SE CONNECTER</button></form><!-- Formulaire Inscription --><form id="formRegister" style="display:none; flex-direction:column; gap:14px;"><div class="form-group"><label class="form-label">Identifiant unique (Pseudo)</label><input type="text" id="regUsername" class="form-input" placeholder="Ex: Alex, CyberPilote..." minlength="2" maxlength="24" required autocomplete="username"></div><div class="form-group"><label class="form-label">Mot de passe</label><input type="password" id="regPassword" class="form-input" placeholder="Au moins 4 caractères" minlength="4" required autocomplete="new-password"></div><!-- Choix de couleur signature Seeworld --><div class="form-group"><label class="form-label">Couleur de votre pseudo</label><div class="color-palette" id="colorPalette"><span class="color-swatch active" data-color="#ffffff" style="background:#ffffff;"></span><span class="color-swatch" data-color="#10b981" style="background:#10b981;"></span><span class="color-swatch" data-color="#06b6d4" style="background:#06b6d4;"></span><span class="color-swatch" data-color="#3b82f6" style="background:#3b82f6;"></span><span class="color-swatch" data-color="#a855f7" style="background:#a855f7;"></span><span class="color-swatch" data-color="#ec4899" style="background:#ec4899;"></span><span class="color-swatch" data-color="#f59e0b" style="background:#f59e0b;"></span><span class="color-swatch" data-color="#ef4444" style="background:#ef4444;"></span></div></div><!-- Choix de badge optionnel --><div class="form-group"><label class="form-label">Insigne / Badge</label><div class="badge-palette" id="badgePalette"><button type="button" class="badge-option active" data-badge="">Aucun</button><button type="button" class="badge-option" data-badge="🚀">🚀</button><button type="button" class="badge-option" data-badge="⚡">⚡</button><button type="button" class="badge-option" data-badge="🎬">🎬</button><button type="button" class="badge-option" data-badge="👾">👾</button><button type="button" class="badge-option" data-badge="🎧">🎧</button><button type="button" class="badge-option" data-badge="🎮">🎮</button><button type="button" class="badge-option" data-badge="🪐">🪐</button><button type="button" class="badge-option" data-badge="💎">💎</button></div></div><div class="modal-error" id="regError"></div><button type="submit" class="modal-submit-btn">CRÉER MON COMPTE</button></form></div></div><!-- 4. MODALE DE PERSONNALISATION DU PROFIL --><div class="seeworld-modal-overlay" id="profileModal"><div class="seeworld-modal-card"><div class="modal-head"><h3 class="modal-title">MON PROFIL</h3><button type="button" class="modal-close-btn" id="btnCloseProfileModal">&times;</button></div><div style="font-size:12px; color:rgba(255,255,255,0.7); display:flex; align-items:center; gap:8px;"><span>Utilisateur :</span><strong id="profDisplayUser" style="color:#fff; font-size:13px;"></strong></div><!-- Changement de couleur --><div class="form-group"><label class="form-label">Couleur de votre pseudo dans le chat</label><div class="color-palette" id="editColorPalette"><span class="color-swatch" data-color="#ffffff" style="background:#ffffff;"></span><span class="color-swatch" data-color="#10b981" style="background:#10b981;"></span><span class="color-swatch" data-color="#06b6d4" style="background:#06b6d4;"></span><span class="color-swatch" data-color="#3b82f6" style="background:#3b82f6;"></span><span class="color-swatch" data-color="#a855f7" style="background:#a855f7;"></span><span class="color-swatch" data-color="#ec4899" style="background:#ec4899;"></span><span class="color-swatch" data-color="#f59e0b" style="background:#f59e0b;"></span><span class="color-swatch" data-color="#ef4444" style="background:#ef4444;"></span></div></div><!-- Changement de badge --><div class="form-group"><label class="form-label">Votre badge</label><div class="badge-palette" id="editBadgePalette"><button type="button" class="badge-option" data-badge="">Aucun</button><button type="button" class="badge-option" data-badge="🚀">🚀</button><button type="button" class="badge-option" data-badge="⚡">⚡</button><button type="button" class="badge-option" data-badge="🎬">🎬</button><button type="button" class="badge-option" data-badge="👾">👾</button><button type="button" class="badge-option" data-badge="🎧">🎧</button><button type="button" class="badge-option" data-badge="🎮">🎮</button><button type="button" class="badge-option" data-badge="🪐">🪐</button><button type="button" class="badge-option" data-badge="💎">💎</button></div></div><button type="button" class="modal-submit-btn" id="btnSaveProfile">ENREGISTRER LES MODIFICATIONS</button><button type="button" class="seeworld-pill" id="btnModalLogout" style="width:100%; justify-content:center; color:#ef4444; border-color:rgba(239,68,68,0.5);"><span>SE DÉCONNECTER</span></button></div></div><script>
+
+    /* Bannière flottante Activer le son si autoplay muet */
+    .unmute-banner {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 20px;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px dashed rgba(255, 255, 255, 0.8);
+      border-radius: 20px;
+      color: #ffffff;
+      font: 700 12px var(--font);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      cursor: pointer;
+      z-index: 15;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.7);
+      animation: unmute-pulse 2s infinite ease-in-out;
+      transition: all 0.2s ease;
+    }
+    .unmute-banner:hover {
+      background: #ffffff;
+      color: #000000;
+      border-style: solid;
+      border-color: #ffffff;
+      transform: translate(-50%, -50%) scale(1.04);
+    }
+    @keyframes unmute-pulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.4); }
+      50% { box-shadow: 0 0 0 10px rgba(255, 255, 255, 0); }
+    }
+
+    /* Indicateur central Play / Pause éphémère */
+    .center-play-badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) scale(0.7);
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ffffff;
+      pointer-events: none;
+      opacity: 0;
+      z-index: 12;
+      transition: opacity 0.25s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .center-play-badge.show-badge {
+      opacity: 1;
+      transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* ==========================================================================
+       RESPONSIVE DESIGN & MOBILE LAYOUT (SMARTPHONES, TABLETS & ROTATION)
+       ========================================================================== */
+    @media (max-width: 880px) {
+      .app-viewport {
+        flex-direction: column !important;
+        height: 100dvh;
+        height: 100vh;
+      }
+
+      .video-zone {
+        width: 100% !important;
+        height: auto !important;
+        max-height: 44vh !important;
+        aspect-ratio: 16 / 9;
+        flex: 0 0 auto !important;
+      }
+
+      .app-viewport.chat-is-collapsed .video-zone,
+      .video-zone.mobile-expanded {
+        max-height: 100vh !important;
+        height: 100% !important;
+        flex: 1 1 auto !important;
+      }
+
+      .chat-panel {
+        width: 100% !important;
+        max-width: 100% !important;
+        height: auto !important;
+        flex: 1 1 auto !important;
+        border-left: none !important;
+        border-top: 2px dashed var(--dash) !important;
+      }
+
+      .chat-panel.transparent {
+        position: absolute !important;
+        top: 56px !important;
+        left: 10px !important;
+        right: 10px !important;
+        bottom: 64px !important;
+        width: auto !important;
+        max-width: none !important;
+        border-radius: 12px !important;
+      }
+
+      .stream-hud-top {
+        top: 10px;
+        left: 10px;
+        right: 10px;
+        gap: 6px;
+      }
+
+      .stream-hud-bottom {
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        padding: 6px 10px;
+        gap: 6px;
+        border-radius: 12px;
+      }
+
+      .seeworld-pill {
+        padding: 4px 8px;
+        font-size: 10px;
+        gap: 4px;
+        border-radius: 10px;
+      }
+
+      .ctrl-btn {
+        width: 30px;
+        height: 30px;
+      }
+
+      .vol-slider {
+        display: none;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .stream-hud-top {
+        gap: 4px;
+      }
+      .top-action-cluster {
+        gap: 4px;
+      }
+      .seeworld-pill {
+        padding: 3px 6px;
+        font-size: 9px;
+        letter-spacing: 0.05em;
+      }
+      .standby-title {
+        font-size: 13px;
+        letter-spacing: 0.15em;
+      }
+      .standby-desc {
+        font-size: 11px;
+        max-width: 280px;
+      }
+      .seeworld-radar {
+        width: 70px;
+        height: 70px;
+      }
+      .btn-sync-live {
+        padding: 2px 6px;
+        font-size: 9px;
+      }
+    }
+  </style><script src="/assets/hls.min.js"></script></head><body><div class="app-viewport" id="appViewport"><!-- 1. FLUX VIDÉO EN DIRECT --><main class="video-zone" id="videoZone"><video id="liveVideo" playsinline autoplay muted preload="auto"></video><!-- Vignette cinématographique --><div class="vignette"></div><!-- Bouton central Réactiver le son si autoplay muet --><button type="button" class="unmute-banner" id="bannerUnmute" title="Activer le son du stream" style="display:none;"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg><span>ACTIVER LE SON</span></button><!-- Indicateur central animé Play / Pause --><div class="center-play-badge" id="centerPlayBadge"><svg id="centerPlayIcon" viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg></div><!-- Écran de veille Radar Seeworld --><div class="standby-screen" id="standbyScreen"><div class="seeworld-radar"><div class="radar-circle"></div><div class="radar-circle"></div><div class="radar-dot"></div></div><div><h2 class="standby-title">EN ATTENTE DE DIFFUSION OBS</h2><p class="standby-desc">Le relais VPS est connecté. Dès que vous lancez le stream dans OBS Studio, la vidéo apparaît instantanément ici.</p></div></div><!-- HUD Haut Flottant --><header class="stream-hud-top" id="hudTop"><div class="seeworld-pill"><span class="live-dot" id="liveDot"></span><span id="liveStateLabel">DIRECT</span><span style="opacity:0.35;">&bull;</span><span id="channelTag">127IL</span><span style="opacity:0.35;">&bull;</span><span id="latencyBadge">--s</span></div><div class="top-action-cluster"><!-- Compte / Personnalisation --><button class="seeworld-pill" id="btnUserAuth" title="Compte et personnalisation"><span id="userAuthBadge"></span><span id="userAuthLabel">CONNEXION</span></button><!-- Bascule d'affichage du chat (Volet ⇋ Masqué) --><button class="seeworld-pill" id="btnToggleChatMode" title="Afficher ou replier le chat"><span id="chatModeLabel">CHAT : VOLET</span></button><!-- Bascule Transparence Overlay --><button class="seeworld-pill" id="btnToggleTransparent" title="Incrustation transparente sur la vidéo"><span id="chatTransLabel">TRANSPARENT</span></button></div></header><!-- HUD Bas Flottant --><footer class="stream-hud-bottom" id="hudBottom"><div class="ctrl-group"><!-- Play / Pause --><button class="ctrl-btn" id="btnPlayPause" title="Lecture / Pause (Espace)"><svg id="playIcon" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg></button><!-- Recalage Direct --><button class="btn-sync-live" id="btnSyncLive" title="Se recaler immédiatement sur le direct (L)"><span style="width:5px; height:5px; border-radius:50%; background:currentColor;"></span><span id="syncText">CALÉ DIRECT</span></button><!-- Volume --><div class="ctrl-group"><button class="ctrl-btn" id="btnMute" title="Activer / Couper le son (M)"><svg id="volIcon" viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg></button><input type="range" id="volSlider" class="vol-slider" min="0" max="1" step="0.05" value="1" title="Volume"></div></div><div class="ctrl-group"><!-- Aspect Fit / Fill --><button class="ctrl-btn" id="btnAspect" title="Adapter / Remplir l'écran (C)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"></rect><path d="M9 3v18M15 3v18"></path></svg></button><!-- Picture in Picture --><button class="ctrl-btn" id="btnPip" title="Incrustation Image dans l'image (P)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"></rect><rect x="12" y="10" width="8" height="6" rx="1"></rect></svg></button><!-- Plein Écran --><button class="ctrl-btn" id="btnFullscreen" title="Plein écran (F)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"></path></svg></button></div></footer></main><!-- 2. LE CHAT DU DIRECT (MODES : VOLET / TRANSPARENT / REPLIÉ SANS SUPERPOSITION) --><aside class="chat-panel" id="chatPanel"><div class="chat-header"><div class="chat-header-title"><span>CHAT</span><span style="opacity:0.5; font-size:10px;" id="chatViewersBadge">&bull; 1 EN LIGNE</span></div><div class="chat-header-controls"><!-- Bascule Transparence directe dans le chat --><button type="button" class="chat-head-btn" id="btnHeaderTransparent" title="Incrustation transparente sur la vidéo"><span id="headerTransLabel">TRANSPARENT ◩</span></button><!-- Bouton Profil / Connexion rapide --><button type="button" class="chat-head-btn" id="btnHeaderProfile" title="Votre profil"><span id="headerUserBadge"></span><span id="headerUserName">VISITEUR</span></button><!-- Replier / Masquer le chat --><button type="button" class="chat-head-btn" id="btnFoldChat" title="Replier le chat"><span>&times;</span></button></div></div><!-- Messages du chat --><div class="chat-messages" id="chatMessages"><div class="chat-welcome-card">BIENVENUE SUR LE DIRECT 127IL ! CHAT EN TEMPS RÉEL SOUVERAIN ET SANS TRACKER.</div></div><!-- Bandeau d'état connecté --><div class="chat-user-bar" id="chatUserBar" style="display:none;"><span class="user-greeting">Connecté : <strong id="barUserBadge"></strong> <strong id="barUserName"></strong></span><div style="display:flex; gap:10px;"><button type="button" class="chat-mini-action" id="btnBarProfile">Éditer</button><button type="button" class="chat-mini-action" id="btnBarLogout">Déconnexion</button></div></div><!-- Zone formulaire pour utilisateurs connectés --><form class="chat-footer" id="chatForm" style="display:none;"><div class="chat-input-row"><input type="text" id="chatInput" class="chat-input" placeholder="Envoyer un message..." maxlength="350" autocomplete="off" required><button type="submit" class="chat-send-btn"><span>ENVOYER</span></button></div></form><!-- Zone invité : incitation à la connexion --><div class="chat-guest-banner" id="chatGuestBanner"><div class="guest-banner-text">Connectez-vous pour envoyer des messages et retrouver votre couleur & badge.</div><div class="guest-btn-group"><button type="button" class="seeworld-pill btn-pill-auth" id="btnGuestLogin"><span>CONNEXION</span></button><button type="button" class="seeworld-pill btn-pill-auth" id="btnGuestRegister"><span>S'INSCRIRE</span></button></div></div></aside></div><!-- 3. MODALE D'AUTHENTIFICATION (CONNEXION & INSCRIPTION) --><div class="seeworld-modal-overlay" id="authModal"><div class="seeworld-modal-card"><div class="modal-head"><h3 class="modal-title" id="authModalTitle">ESPACE MEMBRE</h3><button type="button" class="modal-close-btn" id="btnCloseAuthModal">&times;</button></div><!-- Onglets Connexion / Inscription --><div class="modal-tabs"><button type="button" class="modal-tab-btn active" id="tabLoginBtn">SE CONNECTER</button><button type="button" class="modal-tab-btn" id="tabRegisterBtn">CRÉER UN COMPTE</button></div><!-- Formulaire Connexion (Compatible Bitwarden & gestionnaires de mots de passe) --><form id="formLogin" method="POST" action="/api/chat/login" style="display:flex; flex-direction:column; gap:14px;"><div class="form-group"><label class="form-label" for="loginUsername">Identifiant (Pseudo)</label><input type="text" id="loginUsername" name="username" class="form-input" placeholder="Votre pseudonyme" required autocomplete="username"></div><div class="form-group"><label class="form-label" for="loginPassword">Mot de passe</label><input type="password" id="loginPassword" name="password" class="form-input" placeholder="••••••••" required autocomplete="current-password"></div><div class="modal-error" id="loginError"></div><button type="submit" class="modal-submit-btn">SE CONNECTER</button></form><!-- Formulaire Inscription (Compatible Bitwarden & gestionnaires de mots de passe) --><form id="formRegister" method="POST" action="/api/chat/register" style="display:none; flex-direction:column; gap:14px;"><div class="form-group"><label class="form-label" for="regUsername">Identifiant unique (Pseudo)</label><input type="text" id="regUsername" name="username" class="form-input" placeholder="Ex: Alex, CyberPilote..." minlength="2" maxlength="24" required autocomplete="username"></div><div class="form-group"><label class="form-label" for="regPassword">Mot de passe</label><input type="password" id="regPassword" name="password" class="form-input" placeholder="Au moins 4 caractères" minlength="4" required autocomplete="new-password"></div><!-- Choix de couleur signature Seeworld --><div class="form-group"><label class="form-label">Couleur de votre pseudo</label><div class="color-palette" id="colorPalette"><span class="color-swatch active" data-color="#ffffff" style="background:#ffffff;"></span><span class="color-swatch" data-color="#10b981" style="background:#10b981;"></span><span class="color-swatch" data-color="#06b6d4" style="background:#06b6d4;"></span><span class="color-swatch" data-color="#3b82f6" style="background:#3b82f6;"></span><span class="color-swatch" data-color="#a855f7" style="background:#a855f7;"></span><span class="color-swatch" data-color="#ec4899" style="background:#ec4899;"></span><span class="color-swatch" data-color="#f59e0b" style="background:#f59e0b;"></span><span class="color-swatch" data-color="#ef4444" style="background:#ef4444;"></span></div></div><!-- Choix de badge optionnel --><div class="form-group"><label class="form-label">Insigne / Badge</label><div class="badge-palette" id="badgePalette"><button type="button" class="badge-option active" data-badge="">Aucun</button><button type="button" class="badge-option" data-badge="🚀">🚀</button><button type="button" class="badge-option" data-badge="⚡">⚡</button><button type="button" class="badge-option" data-badge="🎬">🎬</button><button type="button" class="badge-option" data-badge="👾">👾</button><button type="button" class="badge-option" data-badge="🎧">🎧</button><button type="button" class="badge-option" data-badge="🎮">🎮</button><button type="button" class="badge-option" data-badge="🪐">🪐</button><button type="button" class="badge-option" data-badge="💎">💎</button></div></div><div class="modal-error" id="regError"></div><button type="submit" class="modal-submit-btn">CRÉER MON COMPTE</button></form></div></div><!-- 4. MODALE DE PERSONNALISATION DU PROFIL --><div class="seeworld-modal-overlay" id="profileModal"><div class="seeworld-modal-card"><div class="modal-head"><h3 class="modal-title">MON PROFIL</h3><button type="button" class="modal-close-btn" id="btnCloseProfileModal">&times;</button></div><div style="font-size:12px; color:rgba(255,255,255,0.7); display:flex; align-items:center; gap:8px;"><span>Utilisateur :</span><strong id="profDisplayUser" style="color:#fff; font-size:13px;"></strong></div><!-- Changement de couleur --><div class="form-group"><label class="form-label">Couleur de votre pseudo dans le chat</label><div class="color-palette" id="editColorPalette"><span class="color-swatch" data-color="#ffffff" style="background:#ffffff;"></span><span class="color-swatch" data-color="#10b981" style="background:#10b981;"></span><span class="color-swatch" data-color="#06b6d4" style="background:#06b6d4;"></span><span class="color-swatch" data-color="#3b82f6" style="background:#3b82f6;"></span><span class="color-swatch" data-color="#a855f7" style="background:#a855f7;"></span><span class="color-swatch" data-color="#ec4899" style="background:#ec4899;"></span><span class="color-swatch" data-color="#f59e0b" style="background:#f59e0b;"></span><span class="color-swatch" data-color="#ef4444" style="background:#ef4444;"></span></div></div><!-- Changement de badge --><div class="form-group"><label class="form-label">Votre badge</label><div class="badge-palette" id="editBadgePalette"><button type="button" class="badge-option" data-badge="">Aucun</button><button type="button" class="badge-option" data-badge="🚀">🚀</button><button type="button" class="badge-option" data-badge="⚡">⚡</button><button type="button" class="badge-option" data-badge="🎬">🎬</button><button type="button" class="badge-option" data-badge="👾">👾</button><button type="button" class="badge-option" data-badge="🎧">🎧</button><button type="button" class="badge-option" data-badge="🎮">🎮</button><button type="button" class="badge-option" data-badge="🪐">🪐</button><button type="button" class="badge-option" data-badge="💎">💎</button></div></div><button type="button" class="modal-submit-btn" id="btnSaveProfile">ENREGISTRER LES MODIFICATIONS</button><button type="button" class="seeworld-pill" id="btnModalLogout" style="width:100%; justify-content:center; color:#ef4444; border-color:rgba(239,68,68,0.5);"><span>SE DÉCONNECTER</span></button></div></div><script>
     (function () {
       // Éléments du Lecteur
       const videoZone = document.getElementById('videoZone');
@@ -1217,6 +1389,7 @@
       let currentChatMode = localStorage.getItem('127il_chat_mode') || 'sidebar';
       const btnHeaderTransparent = document.getElementById('btnHeaderTransparent');
       const headerTransLabel = document.getElementById('headerTransLabel');
+      const appViewport = document.getElementById('appViewport');
 
       function applyChatMode(mode) {
         currentChatMode = mode;
@@ -1229,20 +1402,23 @@
 
         if (mode === 'collapsed') {
           chatPanel.classList.add('collapsed');
-          chatModeLabel.textContent = '💬 AFFICHER LE CHAT';
+          if (appViewport) appViewport.classList.add('chat-is-collapsed');
+          chatModeLabel.textContent = '💬 CHAT';
           btnToggleChatMode.classList.add('pill-glow');
           chatTransLabel.textContent = 'TRANSPARENT';
           if (headerTransLabel) headerTransLabel.textContent = 'TRANSPARENT ◩';
         } else if (mode === 'transparent') {
           chatPanel.classList.add('transparent');
+          if (appViewport) appViewport.classList.remove('chat-is-collapsed');
           btnToggleTransparent.classList.add('active');
           if (btnHeaderTransparent) btnHeaderTransparent.classList.add('active');
-          chatModeLabel.textContent = 'CHAT : MASQUER';
+          chatModeLabel.textContent = 'MASQUER';
           chatTransLabel.textContent = 'VOLET DOCKÉ';
           if (headerTransLabel) headerTransLabel.textContent = 'VOLET ◨';
         } else {
           // sidebar (défaut)
-          chatModeLabel.textContent = 'CHAT : MASQUER';
+          if (appViewport) appViewport.classList.remove('chat-is-collapsed');
+          chatModeLabel.textContent = 'MASQUER';
           chatTransLabel.textContent = 'TRANSPARENT';
           if (headerTransLabel) headerTransLabel.textContent = 'TRANSPARENT ◩';
         }
@@ -1285,7 +1461,7 @@
       });
 
       // ----------------------------------------------------------------------
-      // LECTEUR ULTRA-BASSE LATENCE HLS
+      // LECTEUR ULTRA-BASSE LATENCE HLS & CONTROLES HAUTE PERFORMANCE
       // ----------------------------------------------------------------------
       let pathSlug = window.location.pathname.replace(/^\/+|\/+$/g, '');
       if (!pathSlug || pathSlug === 'live') pathSlug = 'tom';
@@ -1300,6 +1476,51 @@
       let hls = null;
       let hudTimer = null;
 
+      const centerPlayBadge = document.getElementById('centerPlayBadge');
+      const centerPlayIcon = document.getElementById('centerPlayIcon');
+      const bannerUnmute = document.getElementById('bannerUnmute');
+
+      function triggerCenterFeedback(isPlay) {
+        if (!centerPlayBadge || !centerPlayIcon) return;
+        centerPlayIcon.innerHTML = isPlay
+          ? '<polygon points="5 3 19 12 5 21 5 3"></polygon>'
+          : '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
+        centerPlayBadge.classList.add('show-badge');
+        setTimeout(function () {
+          centerPlayBadge.classList.remove('show-badge');
+        }, 500);
+      }
+
+      function updateVolumeUI() {
+        if (video.muted || video.volume === 0) {
+          volIcon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15" stroke="currentColor" stroke-width="2"></line><line x1="17" y1="9" x2="23" y2="15" stroke="currentColor" stroke-width="2"></line>';
+          volSlider.value = 0;
+          if (bannerUnmute && !video.paused) {
+            bannerUnmute.style.display = 'inline-flex';
+          }
+        } else {
+          if (video.volume < 0.5) {
+            volIcon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07" fill="none" stroke="currentColor" stroke-width="2"></path>';
+          } else {
+            volIcon.innerHTML = '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" fill="none" stroke="currentColor" stroke-width="2"></path>';
+          }
+          volSlider.value = video.volume;
+          if (bannerUnmute) {
+            bannerUnmute.style.display = 'none';
+          }
+        }
+      }
+
+      if (bannerUnmute) {
+        bannerUnmute.addEventListener('click', function (e) {
+          e.stopPropagation();
+          video.muted = false;
+          video.volume = 1;
+          updateVolumeUI();
+          triggerCenterFeedback(true);
+        });
+      }
+
       function showHud() {
         hudTop.classList.remove('hud-hidden');
         hudBottom.classList.remove('hud-hidden');
@@ -1309,32 +1530,49 @@
             hudTop.classList.add('hud-hidden');
             hudBottom.classList.add('hud-hidden');
           }
-        }, 3000);
+        }, 3500);
       }
       videoZone.addEventListener('mousemove', showHud);
+      hudTop.addEventListener('mouseenter', function () { clearTimeout(hudTimer); });
+      hudBottom.addEventListener('mouseenter', function () { clearTimeout(hudTimer); });
+      hudTop.addEventListener('mouseleave', function () { showHud(); });
+      hudBottom.addEventListener('mouseleave', function () { showHud(); });
 
       function initHls() {
         const streamUrl = candidates[candidateIdx];
         if (hls) { hls.destroy(); hls = null; }
 
         if (window.Hls && window.Hls.isSupported()) {
+          let mediaRecoveryAttempts = 0;
+          let networkRecoveryAttempts = 0;
+
           hls = new window.Hls({
             enableWorker: true,
-            lowLatencyMode: true,
-            backBufferLength: 60,
-            liveSyncDurationCount: 2.5,
-            liveMaxLatencyDurationCount: 4.0,
-            maxLiveSyncPlaybackRate: 1.06,
+            lowLatencyMode: false,
+            liveDurationInfinity: true,
+            backBufferLength: 30,
+            liveSyncDurationCount: 3,
+            liveMaxLatencyDurationCount: 5,
+            maxLiveSyncPlaybackRate: 1.0,
             capLevelToPlayerSize: false,
-            maxBufferLength: 15,
-            maxMaxBufferLength: 30,
-            highBufferWatchdogPeriod: 2,
-            progressive: true
+            maxBufferLength: 10,
+            maxMaxBufferLength: 20,
+            maxBufferSize: 30 * 1000 * 1000,
+            maxBufferHole: 0.1,
+            highBufferWatchdogPeriod: 1,
+            nudgeOffset: 0.1,
+            nudgeMaxRetry: 5,
+            fragLoadingTimeOut: 8000,
+            manifestLoadingTimeOut: 8000,
+            startFragPrefetch: true,
+            progressive: false
           });
           hls.loadSource(streamUrl);
           hls.attachMedia(video);
 
           hls.on(window.Hls.Events.MANIFEST_PARSED, function () {
+            mediaRecoveryAttempts = 0;
+            networkRecoveryAttempts = 0;
             standbyScreen.classList.add('hidden');
             liveDot.classList.add('live-on');
             liveStateLabel.textContent = 'DIRECT';
@@ -1342,6 +1580,7 @@
               video.muted = true;
               video.play();
             });
+            updateVolumeUI();
           });
 
           hls.on(window.Hls.Events.LEVEL_UPDATED, function (e, data) {
@@ -1350,7 +1589,7 @@
             if (hls && hls.latency !== undefined) {
               const lat = hls.latency;
               latencyBadge.textContent = lat.toFixed(1) + 's';
-              if (lat < 2.0) {
+              if (lat < 6.5) {
                 btnSyncLive.classList.remove('behind');
                 syncText.textContent = 'CALÉ DIRECT';
               } else {
@@ -1361,53 +1600,183 @@
           });
 
           hls.on(window.Hls.Events.ERROR, function (e, data) {
-            if (data.fatal) {
-              standbyScreen.classList.remove('hidden');
-              liveDot.classList.remove('live-on');
-              liveStateLabel.textContent = 'ATTENTE';
-              candidateIdx = (candidateIdx + 1) % candidates.length;
-              setTimeout(initHls, 2500);
+            if (!data.fatal) return;
+            if (data.type === window.Hls.ErrorTypes.MEDIA_ERROR && mediaRecoveryAttempts < 2) {
+              mediaRecoveryAttempts++;
+              hls.recoverMediaError();
+              return;
             }
+            if (data.type === window.Hls.ErrorTypes.NETWORK_ERROR && data.response && data.response.code !== 404 && networkRecoveryAttempts < 2) {
+              networkRecoveryAttempts++;
+              hls.startLoad();
+              return;
+            }
+            standbyScreen.classList.remove('hidden');
+            liveDot.classList.remove('live-on');
+            liveStateLabel.textContent = 'ATTENTE';
+            candidateIdx = (candidateIdx + 1) % candidates.length;
+            setTimeout(initHls, 2500);
+          });
+        } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+          // Fallback HLS natif Apple (iOS Safari / iPad / macOS)
+          video.src = streamUrl;
+          video.addEventListener('loadedmetadata', function () {
+            standbyScreen.classList.add('hidden');
+            liveDot.classList.add('live-on');
+            liveStateLabel.textContent = 'DIRECT';
+            video.play().catch(function () {
+              video.muted = true;
+              video.play();
+            });
+            updateVolumeUI();
+          });
+          video.addEventListener('error', function () {
+            standbyScreen.classList.remove('hidden');
+            liveDot.classList.remove('live-on');
+            liveStateLabel.textContent = 'ATTENTE';
+            candidateIdx = (candidateIdx + 1) % candidates.length;
+            setTimeout(initHls, 3000);
           });
         }
       }
 
       // Contrôles Vidéo
       function togglePlay() {
-        if (video.paused) { video.play(); playIcon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>'; }
-        else { video.pause(); playIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>'; }
+        if (video.paused) {
+          video.play().catch(() => {});
+        } else {
+          video.pause();
+        }
       }
-      btnPlayPause.addEventListener('click', togglePlay);
-      video.addEventListener('click', togglePlay);
+      btnPlayPause.addEventListener('click', function (e) {
+        e.stopPropagation();
+        togglePlay();
+        triggerCenterFeedback(!video.paused);
+      });
 
-      btnSyncLive.addEventListener('click', function () {
-        if (hls && video.seekable.length > 0) {
-          video.currentTime = video.seekable.end(video.seekable.length - 1);
+      // Synchronisation état vidéo et icônes
+      video.addEventListener('play', function () {
+        playIcon.innerHTML = '<rect x="6" y="4" width="4" height="16"></rect><rect x="14" y="4" width="4" height="16"></rect>';
+        updateVolumeUI();
+        showHud();
+      });
+
+      video.addEventListener('pause', function () {
+        playIcon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"></polygon>';
+        showHud();
+      });
+
+      video.addEventListener('volumechange', function () {
+        updateVolumeUI();
+      });
+
+      // Tap / Clic sur la zone vidéo
+      let lastTapTime = 0;
+      videoZone.addEventListener('click', function (e) {
+        if (e.target.closest('.stream-hud-top') || e.target.closest('.stream-hud-bottom') || e.target.closest('.unmute-banner')) {
+          return;
+        }
+
+        const now = Date.now();
+        if (now - lastTapTime < 320) {
+          toggleFullscreen();
+          lastTapTime = 0;
+          return;
+        }
+        lastTapTime = now;
+
+        if (hudTop.classList.contains('hud-hidden')) {
+          showHud();
+        } else {
+          togglePlay();
+          triggerCenterFeedback(!video.paused);
         }
       });
 
-      btnMute.addEventListener('click', function () {
+      btnSyncLive.addEventListener('click', function (e) {
+        e.stopPropagation();
+        if (hls && hls.liveSyncPosition) {
+          video.currentTime = hls.liveSyncPosition;
+          video.play().catch(function() {});
+        } else if (video.seekable && video.seekable.length > 0) {
+          video.currentTime = Math.max(0, video.seekable.end(video.seekable.length - 1) - 1.5);
+          video.play().catch(function() {});
+        } else {
+          initHls();
+        }
+      });
+
+      // Raccrochage automatique en temps-réel lors du retour sur l'onglet (Twitch style)
+      document.addEventListener('visibilitychange', function() {
+        if (!document.hidden && hls && video && !video.paused) {
+          if (hls.liveSyncPosition && video.currentTime < hls.liveSyncPosition - 8) {
+            video.currentTime = hls.liveSyncPosition;
+          }
+        }
+      });
+
+      btnMute.addEventListener('click', function (e) {
+        e.stopPropagation();
         video.muted = !video.muted;
-        volSlider.value = video.muted ? 0 : video.volume;
+        if (!video.muted && video.volume === 0) {
+          video.volume = 1;
+        }
+        updateVolumeUI();
       });
 
       volSlider.addEventListener('input', function (e) {
-        video.volume = parseFloat(e.target.value);
-        video.muted = video.volume === 0;
+        const val = parseFloat(e.target.value);
+        video.volume = val;
+        video.muted = val === 0;
+        updateVolumeUI();
       });
 
-      btnAspect.addEventListener('click', function () {
+      btnAspect.addEventListener('click', function (e) {
+        e.stopPropagation();
         video.classList.toggle('cover');
       });
 
-      btnPip.addEventListener('click', function () {
-        if (document.pictureInPictureElement) document.exitPictureInPicture();
-        else if (video.requestPictureInPicture) video.requestPictureInPicture();
-      });
+      if (btnPip) {
+        if (!document.pictureInPictureEnabled) {
+          btnPip.style.display = 'none';
+        } else {
+          btnPip.addEventListener('click', async function (e) {
+            e.stopPropagation();
+            try {
+              if (document.pictureInPictureElement) {
+                await document.exitPictureInPicture();
+              } else {
+                await video.requestPictureInPicture();
+              }
+            } catch (err) {}
+          });
+        }
+      }
 
-      btnFullscreen.addEventListener('click', function () {
-        if (!document.fullscreenElement) document.getElementById('appViewport').requestFullscreen().catch(function(){});
-        else document.exitFullscreen().catch(function(){});
+      function updateFullscreenUI() {
+        const isFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
+        if (isFs) {
+          btnFullscreen.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 14h6v6m10-10h-6V4m0 16v-6h6M4 10V4h6"/></svg>';
+        } else {
+          btnFullscreen.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3m0 18h3a2 2 0 0 0 2-2v-3M3 16v3a2 2 0 0 0 2 2h3"/></svg>';
+        }
+      }
+      document.addEventListener('fullscreenchange', updateFullscreenUI);
+      document.addEventListener('webkitfullscreenchange', updateFullscreenUI);
+
+      function toggleFullscreen() {
+        if (!document.fullscreenElement && !document.webkitFullscreenElement) {
+          if (appViewport.requestFullscreen) appViewport.requestFullscreen().catch(() => {});
+          else if (appViewport.webkitRequestFullscreen) appViewport.webkitRequestFullscreen();
+          else if (video.webkitEnterFullscreen) video.webkitEnterFullscreen();
+        } else {
+          if (document.exitFullscreen) document.exitFullscreen().catch(() => {});
+          else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
+        }
+      }
+      btnFullscreen.addEventListener('click', function (e) {
+        e.stopPropagation();
+        toggleFullscreen();
       });
 
       // ----------------------------------------------------------------------
@@ -1415,26 +1784,51 @@
       // ----------------------------------------------------------------------
       let chatWs = null;
 
+      function escHtml(s) {
+        return String(s || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderSystemMsg(text, isError) {
+        const row = document.createElement('div');
+        row.className = 'chat-msg-row';
+        row.style.color = isError ? '#ef4444' : 'rgba(255,255,255,0.65)';
+        row.style.fontSize = '11px';
+        row.style.fontStyle = 'italic';
+        row.textContent = text;
+        chatMessages.appendChild(row);
+        chatMessages.scrollTop = chatMessages.scrollHeight;
+      }
+
       function renderMsg(msg) {
         const row = document.createElement('div');
         row.className = 'chat-msg-row';
         row.dataset.msgId = msg.id;
 
-        const time = `<span class="msg-time">${msg.time || msg.created_at?.slice(11,16) || ''}</span>`;
+        const time = `<span class="msg-time">${escHtml(msg.time || msg.created_at?.slice(11,16) || '')}</span>`;
         let badge = '';
         if (msg.badge) {
           let badgeClass = 'badge-user';
           if (msg.role === 'admin') badgeClass = 'badge-admin';
           else if (msg.role === 'twitch' || msg.badge === 'TWITCH') badgeClass = 'badge-twitch';
-          badge = `<span class="msg-badge ${badgeClass}">${msg.badge}</span>`;
+          badge = `<span class="msg-badge ${badgeClass}">${escHtml(msg.badge)}</span>`;
         }
-        const userColor = msg.color || '#ffffff';
-        const user = `<span class="msg-user" style="color:${userColor}">${msg.username}</span>`;
-        const content = `<span class="msg-content">${msg.content}</span>`;
+        const userColor = /^#[0-9a-fA-F]{3,6}$/.test(msg.color || '') ? msg.color : '#ffffff';
+        const user = `<span class="msg-user" style="color:${userColor}">${escHtml(msg.username)}</span>`;
+        const content = `<span class="msg-content">${escHtml(msg.content)}</span>`;
 
         row.innerHTML = `${time} ${badge} ${user}: ${content}`;
+
+        const isNearBottom = (chatMessages.scrollHeight - chatMessages.clientHeight - chatMessages.scrollTop) <= 90;
         chatMessages.appendChild(row);
-        chatMessages.scrollTop = chatMessages.scrollHeight;
+
+        // Auto-scroll uniquement si l'utilisateur est déjà en bas de page
+        if (isNearBottom) {
+          chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
       }
 
       function connectChat() {
@@ -1456,6 +1850,10 @@
                 renderMsg(data.data);
               } else if (data.type === 'viewers') {
                 chatViewersBadge.textContent = `• ${data.count} EN LIGNE`;
+              } else if (data.type === 'system' && data.content) {
+                renderSystemMsg(data.content, false);
+              } else if (data.type === 'error' && data.error) {
+                renderSystemMsg(data.error, true);
               } else if (data.type === 'delete' && data.id) {
                 const el = chatMessages.querySelector(`[data-msg-id="${data.id}"]`);
                 if (el) el.remove();
