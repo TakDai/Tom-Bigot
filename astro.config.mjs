@@ -7,8 +7,8 @@ export default defineConfig({
   trailingSlash: 'ignore',
   integrations: [
     sitemap({
-      // Incrustation OBS du chat et redirections vers la régie : pas des pages à indexer
-      filter: (page) => !/\/(chat|config|live\/config)\/?$/.test(new URL(page).pathname),
+      // Pages techniques (régie, incrustation OBS, redirections) : hors sitemap
+      filter: (page) => !/\/(config|chat|live\/config|404)\/?$/.test(new URL(page).pathname),
     }),
   ],
 });

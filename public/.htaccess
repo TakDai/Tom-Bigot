@@ -147,7 +147,7 @@ AddDefaultCharset UTF-8
   RewriteRule ^$ /live/ [R=302,L]
 
   # 6.12 CursorHunter — Jeu en ligne multijoueur
-  RewriteRule ^cursorhunter/?$ https://cursorhunter.tom-bigot.fr/ [R=302,L]
+  RewriteRule ^cursorhunter/?$ https://cursorhunter.tom-bigot.fr/ [R=301,L]
 </IfModule>
 
 # 7. Contrôle du cache et intégrité des ressources statiques

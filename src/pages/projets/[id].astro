@@ -4,10 +4,16 @@ import Base from '../../layouts/Base.astro';
 
 export async function getStaticPaths() {
   const projets = await getCollection('projets', ({ data }) => !data.brouillon);
-  return projets.map((projet) => ({ params: { id: projet.id }, props: { projet } }));
+  const tous = projets
+    .map((p) => ({ id: p.id, titre: p.data.titre, ordre: p.data.ordre }))
+    .sort((a, b) => a.ordre - b.ordre);
+  return projets.map((projet) => ({
+    params: { id: projet.id },
+    props: { projet, autres: tous.filter((p) => p.id !== projet.id) },
+  }));
 }
 
-const { projet } = Astro.props;
+const { projet, autres } = Astro.props;
 const { Content } = await render(projet);
 const { titre, resume, nature, statut, domaines, lien, github, annee } = projet.data;
 const meta = [nature, statut, annee].filter(Boolean).join(' · ');
@@ -24,12 +30,45 @@ const logoMap: Record<string, string> = {
   'superviseur': '/assets/logos/superviseur.svg',
   'tete-de-piaf': '/assets/logos/tdp.png',
   'tours2tours': '/assets/logos/tours2tours.png',
+  'cursorhunter': '/assets/logos/cursorhunter.svg',
+  'diligence': '/assets/logos/diligence.svg',
+  'steamplus': '/assets/logos/steamplus.svg',
 };
 
 const logoUrl = logoMap[projet.id];
+
+// Données structurées : fiche du projet + fil d'Ariane
+const urlFiche = new URL(`/projets/${projet.id}`, Astro.site).href;
+const auteur = { '@id': 'https://tom-bigot.fr/#tom-bigot' };
+const ficheLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': github ? 'SoftwareSourceCode' : 'CreativeWork',
+    name: titre,
+    description: resume,
+    url: lien || urlFiche,
+    mainEntityOfPage: urlFiche,
+    inLanguage: 'fr-FR',
+    keywords: domaines.join(', '),
+    ...(annee ? { dateCreated: String(annee) } : {}),
+    ...(github ? { codeRepository: github } : {}),
+    ...(logoUrl ? { image: new URL(logoUrl, Astro.site).href } : {}),
+    [nature === 'participation' ? 'contributor' : 'creator']: auteur,
+    sameAs: [lien, github].filter(Boolean),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Tom Bigot', item: 'https://tom-bigot.fr/' },
+      { '@type': 'ListItem', position: 2, name: 'Projets', item: 'https://tom-bigot.fr/#projets' },
+      { '@type': 'ListItem', position: 3, name: titre, item: urlFiche },
+    ],
+  },
+];
 ---
 
-<Base titre={titre} description={resume} sansNav={true}>
+<Base titre={`${titre} : ${domaines.slice(0, 2).join(", ") || "projet"}`} description={resume} sansNav={true} type="article" jsonLd={ficheLd}>
   <main class="prose-screen">
     <div class="retour-bar">
       <a href="/#projets" class="nav-pill">&larr; Retour aux projets</a>
@@ -95,10 +134,20 @@ const logoUrl = logoMap[projet.id];
     <div class="retour-bar">
       <a href="/#projets" class="nav-pill">&larr; Retour à la liste des projets</a>
     </div>
+    <nav class="autres-projets" aria-label="Autres projets">
+      <h2>Autres projets</h2>
+      <ul>
+        {autres.map((p) => <li><a class="nav-pill" href={`/projets/${p.id}`}>{p.titre}</a></li>)}
+      </ul>
+    </nav>
   </main>
 </Base>
 
 <style>
+  .autres-projets { margin-top: 56px; padding-top: 28px; border-top: 2px dashed var(--dash, rgba(0,0,0,.45)); }
+  .autres-projets h2 { font-size: 14px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 14px; }
+  .autres-projets ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+
   .prose-screen {
     flex: 1;
     width: 100%;
