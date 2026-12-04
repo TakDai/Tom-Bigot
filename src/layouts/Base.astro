@@ -5,12 +5,18 @@ interface Props {
   titre?: string;
   description?: string;
   sansNav?: boolean;
+  /** Type Open Graph : « article » pour un billet de blog */
+  typeOg?: 'website' | 'article';
+  /** Données structurées propres à la page (ajoutées à celles de la personne) */
+  jsonLd?: Record<string, unknown>;
 }
 
 const {
   titre,
   description = 'Tom Bigot — Développeur, créateur technique & ingénieur systèmes. Portfolio et blog technique.',
   sansNav = false,
+  typeOg = 'website',
+  jsonLd,
 } = Astro.props;
 
 const titreComplet = titre ? `${titre} — Tom Bigot` : 'TOM BIGOT — Portfolio & Blog';
@@ -33,7 +39,9 @@ const chemin = Astro.url.pathname;
     <meta name="robots" content="index, follow" />
     <meta property="og:title" content={titreComplet} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={typeOg} />
+    <meta property="og:locale" content="fr_FR" />
+    <meta property="og:site_name" content="Tom Bigot" />
     <meta property="og:url" content={new URL(chemin, Astro.site)} />
     <meta property="og:image" content="https://tom-bigot.fr/assets/tom-bigot-full.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -57,6 +65,7 @@ const chemin = Astro.url.pathname;
         "Sécurité & Web"
       ]
     })} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
   </head>
   <body>
     <!-- Lien d'évitement accessibilité WCAG -->
