@@ -14,6 +14,20 @@ const { article } = Astro.props;
 const { Content } = await render(article);
 const { titre, description, date, tags, tempsLecture } = article.data;
 
+// Données « BlogPosting » : date, auteur et sujet lisibles par les moteurs
+const articleLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: titre,
+  description,
+  datePublished: date.toISOString(),
+  inLanguage: 'fr-FR',
+  keywords: tags.join(', '),
+  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
+  image: 'https://tom-bigot.fr/assets/tom-bigot-full.jpg',
+  author: { '@type': 'Person', name: 'Tom Bigot', url: 'https://tom-bigot.fr' },
+};
+
 function formaterDate(d: Date) {
   return new Intl.DateTimeFormat('fr-FR', {
     day: 'numeric',
@@ -23,7 +37,7 @@ function formaterDate(d: Date) {
 }
 ---
 
-<Base titre={titre} description={description}>
+<Base titre={titre} description={description} typeOg="article" jsonLd={articleLd}>
   <main class="prose-screen">
     <div class="retour-bar">
       <a href="/blog" class="nav-pill">&larr; Tous les articles</a>
