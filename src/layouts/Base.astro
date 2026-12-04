@@ -5,13 +5,68 @@ interface Props {
   titre?: string;
   description?: string;
   sansNav?: boolean;
+  /** Image de partage (URL absolue ou chemin depuis la racine du site) */
+  image?: string;
+  /** 'article' pour les billets et fiches projet */
+  type?: 'website' | 'article';
+  /** Date de publication (billets) */
+  publie?: Date;
+  /** Données structurées schema.org propres à la page */
+  jsonLd?: Record<string, unknown> | Record<string, unknown>[];
+  /** Exclure la page des moteurs de recherche */
+  noindex?: boolean;
 }
 
 const {
   titre,
   description = 'Tom Bigot — Développeur, créateur technique & ingénieur systèmes. Portfolio et blog technique.',
   sansNav = false,
+  image = '/assets/tom-bigot-full.jpg',
+  type = 'website',
+  publie,
+  jsonLd,
+  noindex = false,
 } = Astro.props;
+
+const urlPage = new URL(Astro.url.pathname, Astro.site).href;
+const urlImage = new URL(image, Astro.site).href;
+const personne = {
+  '@type': 'Person',
+  '@id': 'https://tom-bigot.fr/#tom-bigot',
+  name: 'Tom Bigot',
+  url: 'https://tom-bigot.fr/',
+  image: 'https://tom-bigot.fr/assets/tom-bigot-full.jpg',
+  email: 'mailto:contact@tom-bigot.fr',
+  jobTitle: 'Développeur, Opérateur Projectionniste & Pilote Drone FPV',
+  worksFor: { '@type': 'Organization', name: 'SEEWORLD', url: 'https://seeworld.fr/' },
+  sameAs: [
+    'https://github.com/TakDai',
+    'https://seeworld.fr/',
+    'https://multi-motors.fr/',
+    'https://fixmydrone.fr/',
+    'https://komeon.fr/',
+    'https://openbots.fr/',
+    'https://lestourangeaux.fr/',
+  ],
+  knowsAbout: [
+    'Développement logiciel',
+    'Cinéma numérique DCI',
+    'Ingestion DCP & KDM',
+    'Drone FPV',
+    'Systèmes embarqués',
+    'Sécurité & Web',
+  ],
+};
+const donnees = [
+  {
+    '@context': 'https://schema.org',
+    '@graph': [
+      personne,
+      { '@type': 'WebSite', '@id': 'https://tom-bigot.fr/#website', name: 'Tom Bigot', url: 'https://tom-bigot.fr/', inLanguage: 'fr-FR', author: { '@id': 'https://tom-bigot.fr/#tom-bigot' } },
+    ],
+  },
+  ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []),
+];
 
 const titreComplet = titre ? `${titre} — Tom Bigot` : 'TOM BIGOT — Portfolio & Blog';
 const chemin = Astro.url.pathname;
@@ -24,39 +79,30 @@ const chemin = Astro.url.pathname;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{titreComplet}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={new URL(chemin, Astro.site)} />
+    <link rel="canonical" href={urlPage} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="alternate" type="application/rss+xml" title="Flux RSS de Tom Bigot" href="/rss.xml" />
-    <meta name="robots" content="index, follow" />
+    <meta name="author" content="Tom Bigot" />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
+    <meta property="og:site_name" content="Tom Bigot" />
+    <meta property="og:locale" content="fr_FR" />
     <meta property="og:title" content={titreComplet} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content={new URL(chemin, Astro.site)} />
-    <meta property="og:image" content="https://tom-bigot.fr/assets/tom-bigot-full.jpg" />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={urlPage} />
+    <meta property="og:image" content={urlImage} />
+    <meta property="og:image:alt" content={titreComplet} />
+    {publie && <meta property="article:published_time" content={publie.toISOString()} />}
+    {type === 'article' && <meta property="article:author" content="https://tom-bigot.fr/a-propos" />}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={titreComplet} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content="https://tom-bigot.fr/assets/tom-bigot-full.jpg" />
+    <meta name="twitter:image" content={urlImage} />
     <meta name="theme-color" content="#ffffff" />
-    <script type="application/ld+json" set:html={JSON.stringify({
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Tom Bigot",
-      "url": "https://tom-bigot.fr",
-      "jobTitle": "Développeur, Opérateur Projectionniste & Pilote Drone FPV",
-      "sameAs": ["https://github.com/TakDai"],
-      "knowsAbout": [
-        "Software Engineering",
-        "Cinéma Numérique DCI",
-        "Ingestion DCP & KDM",
-        "Drone FPV",
-        "Systèmes Embarqués",
-        "Sécurité & Web"
-      ]
-    })} />
+    {donnees.map((d) => <script type="application/ld+json" set:html={JSON.stringify(d)} />)}
   </head>
   <body>
     <!-- Lien d'évitement accessibilité WCAG -->
