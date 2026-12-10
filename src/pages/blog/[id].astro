@@ -14,18 +14,20 @@ const { article } = Astro.props;
 const { Content } = await render(article);
 const { titre, description, date, tags, tempsLecture } = article.data;
 
-// Données « BlogPosting » : date, auteur et sujet lisibles par les moteurs
+const urlArticle = new URL(`/blog/${article.id}`, Astro.site).href;
 const articleLd = {
   '@context': 'https://schema.org',
   '@type': 'BlogPosting',
   headline: titre,
   description,
   datePublished: date.toISOString(),
+  url: urlArticle,
+  mainEntityOfPage: urlArticle,
   inLanguage: 'fr-FR',
   keywords: tags.join(', '),
-  mainEntityOfPage: new URL(Astro.url.pathname, Astro.site).href,
   image: 'https://tom-bigot.fr/assets/tom-bigot-full.jpg',
-  author: { '@type': 'Person', name: 'Tom Bigot', url: 'https://tom-bigot.fr' },
+  author: { '@id': 'https://tom-bigot.fr/#tom-bigot', '@type': 'Person', name: 'Tom Bigot', url: 'https://tom-bigot.fr/' },
+  publisher: { '@id': 'https://tom-bigot.fr/#tom-bigot' },
 };
 
 function formaterDate(d: Date) {
@@ -37,7 +39,7 @@ function formaterDate(d: Date) {
 }
 ---
 
-<Base titre={titre} description={description} typeOg="article" jsonLd={articleLd}>
+<Base titre={titre} description={description} type="article" publie={date} jsonLd={articleLd}>
   <main class="prose-screen">
     <div class="retour-bar">
       <a href="/blog" class="nav-pill">&larr; Tous les articles</a>
