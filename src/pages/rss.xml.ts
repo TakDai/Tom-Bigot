@@ -24,6 +24,9 @@ export const GET: APIRoute = async (context) => {
     })
     .join('\n');
 
+  // Date du dernier article, et non l'heure de construction : sans nouvel article, le flux ne change pas.
+  const derniereDate = (articles[0]?.data.date ?? new Date(0)).toUTCString();
+
   const rssFeed = `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
@@ -32,7 +35,7 @@ export const GET: APIRoute = async (context) => {
     <link>${siteUrl}/blog/</link>
     <atom:link href="${siteUrl}/rss.xml" rel="self" type="application/rss+xml" />
     <language>fr-FR</language>
-    <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
+    <lastBuildDate>${derniereDate}</lastBuildDate>
 ${itemsXml}
   </channel>
 </rss>`;
