@@ -2,36 +2,46 @@
    data-site va sur <html> pour toute une page, ou sur une carte. */
 
 /* Activités */
-[data-site="communaute"] { --paper: #fff8de; --hover-bg: #feeeb2; --bloc: #feeeb2; --touche: #f1d66e; --touche-encre: #7c6702; }
-[data-site="developpement"] { --paper: #eef7ff; --hover-bg: #d2eaff; --bloc: #d2eaff; --touche: #9fd2ff; --touche-encre: #016baa; }
-[data-site="drone"] { --paper: #fef3ed; --hover-bg: #fedfcd; --bloc: #fedfcd; --touche: #ffbb92; --touche-encre: #9f4d06; }
-[data-site="regie"] { --paper: #fff2f4; --hover-bg: #fedce3; --bloc: #fedce3; --touche: #feb4c4; --touche-encre: #a4435f; }
-[data-site="jeu"] { --paper: #f8f3ff; --hover-bg: #eddfff; --bloc: #eddfff; --touche: #dbbdff; --touche-encre: #7b52a4; }
-[data-site="sante"] { --paper: #e9fbf0; --hover-bg: #c9f2da; --bloc: #c9f2da; --touche: #92e0b6; --touche-encre: #04764c; }
+[data-site="communaute"] { --bloc: #feeeb2; --touche: #f1d66e; --touche-encre: #7c6702; }
+[data-site="developpement"] { --bloc: #d2eaff; --touche: #9fd2ff; --touche-encre: #016baa; }
+[data-site="drone"] { --bloc: #fedfcd; --touche: #ffbb92; --touche-encre: #9f4d06; }
+[data-site="regie"] { --bloc: #fedce3; --touche: #feb4c4; --touche-encre: #a4435f; }
+[data-site="jeu"] { --bloc: #eddfff; --touche: #dbbdff; --touche-encre: #7b52a4; }
+[data-site="sante"] { --bloc: #c9f2da; --touche: #92e0b6; --touche-encre: #04764c; }
 
 /* Projets */
-[data-site="lestourangeaux"] { --paper: #fff8de; --hover-bg: #feeeb2; --bloc: #feeeb2; --touche: #f1d66e; --touche-encre: #7c6702; }
-[data-site="komeon"] { --paper: #fcf9dd; --hover-bg: #f7f0b5; --bloc: #f7f0b5; --touche: #e6d973; --touche-encre: #766a03; }
-[data-site="tours2tours"] { --paper: #fff6e5; --hover-bg: #ffe8bb; --bloc: #ffe8bb; --touche: #f6cc76; --touche-encre: #866302; }
-[data-site="openbots"] { --paper: #eef7ff; --hover-bg: #d2eaff; --bloc: #d2eaff; --touche: #9fd2ff; --touche-encre: #016baa; }
-[data-site="superviseur"] { --paper: #e9f9ff; --hover-bg: #c3effe; --bloc: #c3effe; --touche: #7fdbfa; --touche-encre: #05708a; }
-[data-site="steamplus"] { --paper: #f2f6fe; --hover-bg: #dae7fe; --bloc: #dae7fe; --touche: #b2cdff; --touche-encre: #3d63b0; }
-[data-site="multi-motors"] { --paper: #fff3ec; --hover-bg: #ffdfcb; --bloc: #ffdfcb; --touche: #ffbb8f; --touche-encre: #9e4f03; }
-[data-site="fix-my-drone"] { --paper: #fff3ef; --hover-bg: #ffded2; --bloc: #ffded2; --touche: #feba9f; --touche-encre: #a54a24; }
-[data-site="tete-de-piaf"] { --paper: #fff4e9; --hover-bg: #ffe0c2; --bloc: #ffe0c2; --touche: #f8c087; --touche-encre: #905704; }
-[data-site="127il"] { --paper: #fff2f4; --hover-bg: #fedce3; --bloc: #fedce3; --touche: #feb4c4; --touche-encre: #a4435f; }
-[data-site="radio"] { --paper: #fef2f8; --hover-bg: #fedbed; --bloc: #fedbed; --touche: #fcb2da; --touche-encre: #9c4579; }
-[data-site="diligence"] { --paper: #fef3f2; --hover-bg: #ffdddb; --bloc: #ffdddb; --touche: #ffb7b4; --touche-encre: #a74546; }
-[data-site="cursorhunter"] { --paper: #f7f4fe; --hover-bg: #e9e1fe; --bloc: #e9e1fe; --touche: #d3c0ff; --touche-encre: #7355a9; }
-[data-site="pensee-nocturne"] { --paper: #faf2ff; --hover-bg: #f3ddfe; --bloc: #f3ddfe; --touche: #e4b9f9; --touche-encre: #844f9d; }
-[data-site="inskin"] { --paper: #e9fbf0; --hover-bg: #c9f2da; --bloc: #c9f2da; --touche: #92e0b6; --touche-encre: #04764c; }
+[data-site="lestourangeaux"] { --bloc: #feeeb2; --touche: #f1d66e; --touche-encre: #7c6702; }
+[data-site="komeon"] { --bloc: #f7f0b5; --touche: #e6d973; --touche-encre: #766a03; }
+[data-site="tours2tours"] { --bloc: #ffe8bb; --touche: #f6cc76; --touche-encre: #866302; }
+[data-site="openbots"] { --bloc: #d2eaff; --touche: #9fd2ff; --touche-encre: #016baa; }
+[data-site="superviseur"] { --bloc: #c3effe; --touche: #7fdbfa; --touche-encre: #05708a; }
+[data-site="steamplus"] { --bloc: #dae7fe; --touche: #b2cdff; --touche-encre: #3d63b0; }
+[data-site="multi-motors"] { --bloc: #ffdfcb; --touche: #ffbb8f; --touche-encre: #9e4f03; }
+[data-site="fix-my-drone"] { --bloc: #ffded2; --touche: #feba9f; --touche-encre: #a54a24; }
+[data-site="tete-de-piaf"] { --bloc: #ffe0c2; --touche: #f8c087; --touche-encre: #905704; }
+[data-site="127il"] { --bloc: #fedce3; --touche: #feb4c4; --touche-encre: #a4435f; }
+[data-site="radio"] { --bloc: #fedbed; --touche: #fcb2da; --touche-encre: #9c4579; }
+[data-site="diligence"] { --bloc: #ffdddb; --touche: #ffb7b4; --touche-encre: #a74546; }
+[data-site="cursorhunter"] { --bloc: #e9e1fe; --touche: #d3c0ff; --touche-encre: #7355a9; }
+[data-site="pensee-nocturne"] { --bloc: #f3ddfe; --touche: #e4b9f9; --touche-encre: #844f9d; }
+[data-site="inskin"] { --bloc: #c9f2da; --touche: #92e0b6; --touche-encre: #04764c; }
 
-html { background: var(--paper); }
+/* La page reste blanche : la couleur est une accentuation, jamais un fond.
+   Une ligne sous le titre, le bouton principal, et la ligne d'une carte au survol. */
+html[data-site] .page-title::after {
+  content: "";
+  display: block;
+  width: 56px;
+  height: 4px;
+  margin-top: 14px;
+  border-radius: 2px;
+  background: var(--touche);
+}
 
-/* Le bouton principal d'une page en couleur prend la touche du projet. */
 html[data-site] .btn-noir {
   background: var(--touche);
   border-color: var(--touche);
   color: #000000;
 }
+
 html[data-site] .btn-noir:hover { border-color: var(--ink); }

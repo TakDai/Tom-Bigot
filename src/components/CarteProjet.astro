@@ -63,7 +63,7 @@ const logoUrl = logoMap[projet.id];
     padding: 22px 20px 18px;
     border: 2px dashed var(--dash);
     border-radius: 12px;
-    background: var(--bloc, var(--paper));
+    background: var(--paper);
     text-decoration: none;
     position: relative;
     cursor: pointer;
@@ -78,6 +78,23 @@ const logoUrl = logoMap[projet.id];
     border-style: solid;
     border-color: var(--ink);
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  /* Au survol, une petite ligne dans la couleur du projet. */
+  .carte-nom::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 4px;
+    margin-top: 6px;
+    border-radius: 2px;
+    background: var(--touche);
+    transition: width 0.2s ease;
+  }
+
+  .carte-projet:hover .carte-nom::after,
+  .carte-projet:focus-visible .carte-nom::after {
+    width: 40px;
   }
 
   .carte-ext {
