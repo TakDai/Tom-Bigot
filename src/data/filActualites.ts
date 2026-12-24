@@ -120,7 +120,7 @@ export const postsBase: PostActualite[] = [
     sourceUrl: 'https://twitch.tv/127il',
     badgeType: 'STREAMING DIRECT',
     tags: ['Twitch Live', 'Live Coding', 'Musique'],
-    logo: '/assets/logos/127il.svg?v=3',
+    logo: '/assets/logos/127il.svg?v=4',
     projetId: '127il',
     lienSite: 'https://live.tom-bigot.fr',
     lienGitHub: 'https://github.com/TakDai/127il',
@@ -263,7 +263,7 @@ export async function getFilActualites(): Promise<PostActualite[]> {
             if (shortRepo.toLowerCase().includes('multi-motors')) logo = '/assets/logos/multi-motors.svg?v=2';
             else if (shortRepo.toLowerCase().includes('inskin')) logo = '/assets/logos/inskin.svg?v=2';
             else if (shortRepo.toLowerCase().includes('tete-de-piaf')) logo = '/assets/logos/tdp.png?v=2';
-            else if (shortRepo.toLowerCase().includes('127il')) logo = '/assets/logos/127il.svg?v=3';
+            else if (shortRepo.toLowerCase().includes('127il')) logo = '/assets/logos/127il.svg?v=4';
 
             const firstCommit = ev.payload?.commits?.[0]?.message?.split('\n')[0] || 'Mise à jour poussée sur le dépôt public';
 
