@@ -30,7 +30,7 @@ export const postsBase: PostActualite[] = [
     sourceUrl: 'https://openbots.fr',
     badgeType: 'DÉPLOIEMENT PRODUCTION',
     tags: ['Panel Web', 'Flows Nodaux', 'UI/UX'],
-    logo: '/assets/logos/openbots.png',
+    logo: '/assets/logos/openbots.png?v=2',
     projetId: 'openbots',
     lienSite: 'https://openbots.fr',
   },
@@ -45,7 +45,7 @@ export const postsBase: PostActualite[] = [
     sourceUrl: 'https://multi-motors.fr',
     badgeType: 'MISE À JOUR MARCHÉ',
     tags: ['13 700 Moteurs', 'Veille Marché', 'API'],
-    logo: '/assets/logos/multi-motors.svg',
+    logo: '/assets/logos/multi-motors.svg?v=2',
     projetId: 'multi-motors',
     lienSite: 'https://multi-motors.fr',
   },
@@ -60,7 +60,7 @@ export const postsBase: PostActualite[] = [
     sourceUrl: 'https://komeon.fr',
     badgeType: 'MISE EN PRODUCTION',
     tags: ['LiveKit WebRTC', 'VPS Prod', 'FastAPI'],
-    logo: '/assets/logos/komeon.png',
+    logo: '/assets/logos/komeon.png?v=2',
     projetId: 'komeon',
     lienSite: 'https://komeon.fr',
   },
@@ -75,7 +75,7 @@ export const postsBase: PostActualite[] = [
     sourceUrl: 'https://multi-motors.fr',
     badgeType: 'CATALOGUE EN LIGNE',
     tags: ['13 700 Moteurs', 'Scraping', 'FPV'],
-    logo: '/assets/logos/multi-motors.svg',
+    logo: '/assets/logos/multi-motors.svg?v=2',
     projetId: 'multi-motors',
     lienSite: 'https://multi-motors.fr',
   },
@@ -90,7 +90,7 @@ export const postsBase: PostActualite[] = [
     sourceUrl: 'https://github.com/TakDai/Inskin',
     badgeType: 'NOUVELLE VERSION',
     tags: ['Android Kotlin', 'Dangerous Things', 'NFC/RFID'],
-    logo: '/assets/logos/inskin.svg',
+    logo: '/assets/logos/inskin.svg?v=2',
     projetId: 'inskin',
     lienGitHub: 'https://github.com/TakDai/Inskin',
   },
@@ -105,7 +105,7 @@ export const postsBase: PostActualite[] = [
     sourceUrl: 'https://github.com/TakDai/Tete-De-Piaf',
     badgeType: 'PRODUCTION VIDÉO',
     tags: ['FPV Cinéma', 'Vidéo 4K', 'Télépilote'],
-    logo: '/assets/logos/tdp.png',
+    logo: '/assets/logos/tdp.png?v=2',
     projetId: 'tete-de-piaf',
     lienGitHub: 'https://github.com/TakDai/Tete-De-Piaf',
   },
@@ -120,7 +120,7 @@ export const postsBase: PostActualite[] = [
     sourceUrl: 'https://twitch.tv/127il',
     badgeType: 'STREAMING DIRECT',
     tags: ['Twitch Live', 'Live Coding', 'Musique'],
-    logo: '/assets/logos/127il.svg',
+    logo: '/assets/logos/127il.svg?v=2',
     projetId: '127il',
     lienSite: 'https://live.tom-bigot.fr',
     lienGitHub: 'https://github.com/TakDai/127il',
@@ -136,7 +136,7 @@ export const postsBase: PostActualite[] = [
     sourceUrl: 'https://openbots.fr',
     badgeType: 'EN PRODUCTION',
     tags: ['Docker', 'Discord.py', 'Flows'],
-    logo: '/assets/logos/openbots.png',
+    logo: '/assets/logos/openbots.png?v=2',
     projetId: 'openbots',
     lienSite: 'https://openbots.fr',
   },
@@ -151,7 +151,7 @@ export const postsBase: PostActualite[] = [
     sourceUrl: '/projets/superviseur/',
     badgeType: 'ARCHITECTURE SYSTÈME',
     tags: ['.NET 8', 'Avalonia', 'DevOps'],
-    logo: '/assets/logos/superviseur.svg',
+    logo: '/assets/logos/superviseur.svg?v=2',
     projetId: 'superviseur',
   },
   {
@@ -165,7 +165,7 @@ export const postsBase: PostActualite[] = [
     sourceUrl: 'https://fixmydrone.fr',
     badgeType: 'SCHÉMAS & MODS',
     tags: ['Pinouts', 'Électronique', 'FPV'],
-    logo: '/assets/logos/fix-my-drone.svg',
+    logo: '/assets/logos/fix-my-drone.svg?v=2',
     projetId: 'fix-my-drone',
   },
   {
@@ -179,7 +179,7 @@ export const postsBase: PostActualite[] = [
     sourceUrl: 'https://pensées-nocturnes.fr',
     badgeType: 'CONFIDENTIALITÉ',
     tags: ['Web Crypto', 'Zero-Knowledge', 'React'],
-    logo: '/assets/logos/pensee-nocturne.svg',
+    logo: '/assets/logos/pensee-nocturne.svg?v=2',
     projetId: 'pensee-nocturne',
     lienSite: 'https://pensées-nocturnes.fr',
   },
@@ -194,7 +194,7 @@ export const postsBase: PostActualite[] = [
     sourceUrl: 'https://komeon.fr',
     badgeType: 'AUDIO TEMPS RÉEL',
     tags: ['LiveKit SFU', 'WebRTC', 'FastAPI'],
-    logo: '/assets/logos/komeon.png',
+    logo: '/assets/logos/komeon.png?v=2',
     projetId: 'komeon',
     lienSite: 'https://komeon.fr',
   },
@@ -209,7 +209,7 @@ export const postsBase: PostActualite[] = [
     sourceUrl: 'https://lestourangeaux.fr',
     badgeType: 'COMMUNAUTÉ LOCALE',
     tags: ['Touraine', 'Web', 'Annuaire'],
-    logo: '/assets/logos/lestourangeaux.svg',
+    logo: '/assets/logos/lestourangeaux.svg?v=2',
     projetId: 'lestourangeaux',
     lienSite: 'https://lestourangeaux.fr',
   }
@@ -260,10 +260,10 @@ export async function getFilActualites(): Promise<PostActualite[]> {
           const exists = posts.some(p => p.sourceNom.includes(shortRepo) && Math.abs(p.date.getTime() - eventDate.getTime()) < 3600 * 1000 * 12);
           if (!exists) {
             let logo = '/assets/logo-tb.svg';
-            if (shortRepo.toLowerCase().includes('multi-motors')) logo = '/assets/logos/multi-motors.svg';
-            else if (shortRepo.toLowerCase().includes('inskin')) logo = '/assets/logos/inskin.svg';
-            else if (shortRepo.toLowerCase().includes('tete-de-piaf')) logo = '/assets/logos/tdp.png';
-            else if (shortRepo.toLowerCase().includes('127il')) logo = '/assets/logos/127il.svg';
+            if (shortRepo.toLowerCase().includes('multi-motors')) logo = '/assets/logos/multi-motors.svg?v=2';
+            else if (shortRepo.toLowerCase().includes('inskin')) logo = '/assets/logos/inskin.svg?v=2';
+            else if (shortRepo.toLowerCase().includes('tete-de-piaf')) logo = '/assets/logos/tdp.png?v=2';
+            else if (shortRepo.toLowerCase().includes('127il')) logo = '/assets/logos/127il.svg?v=2';
 
             const firstCommit = ev.payload?.commits?.[0]?.message?.split('\n')[0] || 'Mise à jour poussée sur le dépôt public';
 
