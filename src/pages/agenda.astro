@@ -43,9 +43,8 @@ function buildMonth(annee: number, moisIndex: number, nom: string, nbJours: numb
   };
 }
 
-const moisNovembre2026 = buildMonth(2026, 10, 'Novembre', 30);
-const moisDecembre2026 = buildMonth(2026, 11, 'Décembre', 31);
-const moisListe = [moisNovembre2026, moisDecembre2026];
+// Mois de départ, affiché sans JavaScript. Sinon, le script ci-dessous montre toujours le mois en cours et les deux suivants.
+const moisListe = [buildMonth(2027, 0, 'Janvier', 31), buildMonth(2027, 1, 'Février', 28)];
 const joursSemaine = ['LUN', 'MAR', 'MER', 'JEU', 'VEN', 'SAM', 'DIM'];
 ---
 
@@ -53,7 +52,7 @@ const joursSemaine = ['LUN', 'MAR', 'MER', 'JEU', 'VEN', 'SAM', 'DIM'];
   titre="Agenda & Calendrier"
   description="Calendrier des disponibilités et réservations de mission de Tom Bigot : cabines de cinéma, drone FPV et développement logiciel."
 >
-  <main class="agenda-large-screen">
+  <div class="agenda-large-screen">
     <!-- En-tête minimaliste avec bouton retour -->
     <header class="agenda-page-head">
       <div class="agenda-breadcrumb">
@@ -137,7 +136,7 @@ const joursSemaine = ['LUN', 'MAR', 'MER', 'JEU', 'VEN', 'SAM', 'DIM'];
     <aside class="agenda-action-box">
       <div class="action-box-main">
         <span class="action-box-tag">RÉSERVATION &amp; VACATIONS</span>
-        <h3 class="action-box-title">Poser une option ou échanger sur vos dates</h3>
+        <h2 class="action-box-title">Poser une option ou échanger sur vos dates</h2>
         <p class="action-box-desc">
           Une date vous intéresse pour un remplacement cabine cinéma, une prestation drone FPV ou un projet logiciel ? Écrivez-moi directement avec la date souhaitée.
         </p>
@@ -162,7 +161,7 @@ const joursSemaine = ['LUN', 'MAR', 'MER', 'JEU', 'VEN', 'SAM', 'DIM'];
           <button type="button" class="btn-close-modal" id="btnCloseModal" aria-label="Fermer la vue détaillée">&times;</button>
         </header>
         <div class="modal-body">
-          <h4 class="modal-date" id="modalDate">13 Novembre 2026</h4>
+          <h2 class="modal-date" id="modalDate">Date</h2>
           <div class="modal-status-badge badge-disponible">CRÉNEAU DISPONIBLE</div>
           <p class="modal-text">
             Cette date est ouverte pour une intervention en cabine de cinéma numérique, un tournage par drone FPV ou une mission de développement.
@@ -176,9 +175,61 @@ const joursSemaine = ['LUN', 'MAR', 'MER', 'JEU', 'VEN', 'SAM', 'DIM'];
         </footer>
       </div>
     </dialog>
-  </main>
+  </div>
 
   <script>
+    const NOMS_MOIS = ['Janvier', 'Février', 'Mars', 'Avril', 'Mai', 'Juin', 'Juillet', 'Août', 'Septembre', 'Octobre', 'Novembre', 'Décembre'];
+    const NOMS_JOURS = ['Dim', 'Lun', 'Mar', 'Mer', 'Jeu', 'Ven', 'Sam'];
+
+    // Remplace les mois écrits à la construction par le mois en cours et les deux suivants.
+    // On clone les cases existantes pour garder leur mise en forme.
+    function construireMois() {
+      const vue = document.querySelector('.calendar-master-view');
+      const modele = vue?.querySelector('.month-block')?.cloneNode(true) as HTMLElement | undefined;
+      const caseModele = modele?.querySelector('.day-disponible');
+      const videModele = modele?.querySelector('.day-offset');
+      if (!vue || !modele || !caseModele || !videModele) return;
+
+      const auj = new Date();
+      const debutJour = new Date(auj.getFullYear(), auj.getMonth(), auj.getDate());
+      const blocs = [0, 1, 2].map((n) => {
+        const premier = new Date(auj.getFullYear(), auj.getMonth() + n, 1);
+        const annee = premier.getFullYear();
+        const m = premier.getMonth();
+        const nbJours = new Date(annee, m + 1, 0).getDate();
+        const nomMois = `${NOMS_MOIS[m]} ${annee}`;
+        const bloc = modele.cloneNode(true) as HTMLElement;
+        bloc.id = `${NOMS_MOIS[m].toLowerCase()}-${annee}`;
+        bloc.querySelector('.month-title')!.textContent = nomMois.toUpperCase();
+        bloc.querySelector('.month-count')!.textContent = `${nbJours} JOURS`;
+
+        const cases: Node[] = Array.from({ length: (premier.getDay() + 6) % 7 }, () => videModele.cloneNode(true));
+        for (let j = 1; j <= nbJours; j++) {
+          const jour = new Date(annee, m, j);
+          const passe = jour < debutJour;
+          const c = caseModele.cloneNode(true) as HTMLButtonElement;
+          const semaine = NOMS_JOURS[jour.getDay()];
+          c.dataset.date = `${annee}-${String(m + 1).padStart(2, '0')}-${String(j).padStart(2, '0')}`;
+          c.dataset.jour = String(j);
+          c.dataset.semaine = semaine;
+          c.dataset.mois = nomMois;
+          c.querySelector('.day-number')!.textContent = String(j).padStart(2, '0');
+          c.querySelector('.day-weekday-mobile')!.textContent = semaine;
+          c.setAttribute('aria-label', `${semaine} ${j} ${nomMois} : ${passe ? 'Passé' : 'Disponible'}`);
+          if (passe) {
+            c.disabled = true;
+            c.classList.remove('day-disponible');
+            c.classList.add('day-passe');
+            c.querySelector('.day-body')?.remove();
+          }
+          cases.push(c);
+        }
+        bloc.querySelector('.days-grid')!.replaceChildren(...cases);
+        return bloc;
+      });
+      vue.replaceChildren(...blocs);
+    }
+
     function initMinimalAgenda() {
       const dayModal = document.getElementById('dayModal') as HTMLDialogElement | null;
       const modalDate = document.getElementById('modalDate');
@@ -186,6 +237,8 @@ const joursSemaine = ['LUN', 'MAR', 'MER', 'JEU', 'VEN', 'SAM', 'DIM'];
       const btnCloseModal = document.getElementById('btnCloseModal');
 
       if (!dayModal) return;
+
+      construireMois();
 
       document.querySelectorAll('.day-cell:not(.day-offset)').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -477,7 +530,7 @@ const joursSemaine = ['LUN', 'MAR', 'MER', 'JEU', 'VEN', 'SAM', 'DIM'];
   .day-weekday-mobile {
     display: none;
     font: 700 10px var(--font);
-    color: rgba(0, 0, 0, 0.5);
+    color: rgba(0, 0, 0, 0.66);
     text-transform: uppercase;
   }
 
@@ -540,7 +593,7 @@ const joursSemaine = ['LUN', 'MAR', 'MER', 'JEU', 'VEN', 'SAM', 'DIM'];
     font: 700 10px var(--font);
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: rgba(0, 0, 0, 0.5);
+    color: rgba(0, 0, 0, 0.66);
   }
 
   .action-box-title {
@@ -624,7 +677,7 @@ const joursSemaine = ['LUN', 'MAR', 'MER', 'JEU', 'VEN', 'SAM', 'DIM'];
     font: 700 10.5px var(--font);
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: rgba(0, 0, 0, 0.55);
+    color: rgba(0, 0, 0, 0.66);
   }
 
   .btn-close-modal {
@@ -712,5 +765,16 @@ const joursSemaine = ['LUN', 'MAR', 'MER', 'JEU', 'VEN', 'SAM', 'DIM'];
     .day-weekday-mobile {
       display: inline-block;
     }
+  }
+
+  :global(.day-passe) {
+    cursor: default;
+    opacity: 0.45;
+    background: transparent;
+  }
+
+  /* Sur téléphone, les jours passés ne servent qu'à faire défiler */
+  @media (max-width: 900px) {
+    :global(.day-passe) { display: none !important; }
   }
 </style>

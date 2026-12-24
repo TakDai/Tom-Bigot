@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 ---
 
 <Base noindex titre="404 — Page Introuvable" description="Erreur 404 — La page demandée n'existe pas ou a été déplacée.">
-  <main class="prose-screen screen-404">
+  <div class="prose-screen screen-404">
     <header class="page-head">
       <span class="etiquette">ERREUR HTTP &bull; 404</span>
       <h1 class="page-title">SIGNAL INTROUVABLE</h1>
@@ -13,7 +13,7 @@ import Base from '../layouts/Base.astro';
     </header>
 
     <article class="prose-card error-card">
-      <div class="error-badge">404</div>
+      <div class="error-badge" aria-hidden="true">404</div>
       <h2>ORIENTATION &amp; NAVIGATION RAPIDE</h2>
       <p>
         Retrouvez directement les sections principales du portfolio, de l'agenda et des projets techniques :
@@ -56,7 +56,7 @@ import Base from '../layouts/Base.astro';
       <a href="/" class="btn-noir">&larr; Retour à l'accueil</a>
       <a href="/agenda" class="btn-outline">Accéder à l'agenda &rarr;</a>
     </div>
-  </main>
+  </div>
 </Base>
 
 <style>

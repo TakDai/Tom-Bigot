@@ -2,32 +2,45 @@
    data-site va sur <html> pour toute une page, ou sur une carte. */
 
 /* Activités */
-[data-site="communaute"] { --bloc: #feeeb2; --touche: #f1d66e; --touche-encre: #7c6702; }
-[data-site="developpement"] { --bloc: #d2eaff; --touche: #9fd2ff; --touche-encre: #016baa; }
-[data-site="drone"] { --bloc: #fedfcd; --touche: #ffbb92; --touche-encre: #9f4d06; }
-[data-site="regie"] { --bloc: #fedce3; --touche: #feb4c4; --touche-encre: #a4435f; }
-[data-site="jeu"] { --bloc: #eddfff; --touche: #dbbdff; --touche-encre: #7b52a4; }
-[data-site="sante"] { --bloc: #c9f2da; --touche: #92e0b6; --touche-encre: #04764c; }
+[data-site="communaute"] { --fond: #fff8de; --bloc: #feeeb2; --touche: #f1d66e; --touche-encre: #7c6702; }
+[data-site="developpement"] { --fond: #eef7ff; --bloc: #d2eaff; --touche: #9fd2ff; --touche-encre: #016baa; }
+[data-site="drone"] { --fond: #fef3ed; --bloc: #fedfcd; --touche: #ffbb92; --touche-encre: #9f4d06; }
+[data-site="regie"] { --fond: #fff2f4; --bloc: #fedce3; --touche: #feb4c4; --touche-encre: #a4435f; }
+[data-site="jeu"] { --fond: #f8f3ff; --bloc: #eddfff; --touche: #dbbdff; --touche-encre: #7b52a4; }
+[data-site="sante"] { --fond: #e9fbf0; --bloc: #c9f2da; --touche: #92e0b6; --touche-encre: #04764c; }
 
 /* Projets */
-[data-site="lestourangeaux"] { --bloc: #feeeb2; --touche: #f1d66e; --touche-encre: #7c6702; }
-[data-site="komeon"] { --bloc: #f7f0b5; --touche: #e6d973; --touche-encre: #766a03; }
-[data-site="tours2tours"] { --bloc: #ffe8bb; --touche: #f6cc76; --touche-encre: #866302; }
-[data-site="openbots"] { --bloc: #d2eaff; --touche: #9fd2ff; --touche-encre: #016baa; }
-[data-site="superviseur"] { --bloc: #c3effe; --touche: #7fdbfa; --touche-encre: #05708a; }
-[data-site="steamplus"] { --bloc: #dae7fe; --touche: #b2cdff; --touche-encre: #3d63b0; }
-[data-site="multi-motors"] { --bloc: #ffdfcb; --touche: #ffbb8f; --touche-encre: #9e4f03; }
-[data-site="fix-my-drone"] { --bloc: #ffded2; --touche: #feba9f; --touche-encre: #a54a24; }
-[data-site="tete-de-piaf"] { --bloc: #ffe0c2; --touche: #f8c087; --touche-encre: #905704; }
-[data-site="127il"] { --bloc: #fedce3; --touche: #feb4c4; --touche-encre: #a4435f; }
-[data-site="radio"] { --bloc: #fedbed; --touche: #fcb2da; --touche-encre: #9c4579; }
-[data-site="diligence"] { --bloc: #ffdddb; --touche: #ffb7b4; --touche-encre: #a74546; }
-[data-site="cursorhunter"] { --bloc: #e9e1fe; --touche: #d3c0ff; --touche-encre: #7355a9; }
-[data-site="pensee-nocturne"] { --bloc: #f3ddfe; --touche: #e4b9f9; --touche-encre: #844f9d; }
-[data-site="inskin"] { --bloc: #c9f2da; --touche: #92e0b6; --touche-encre: #04764c; }
+[data-site="lestourangeaux"] { --fond: #fff7e3; --bloc: #ffebb6; --touche: #f4d171; --touche-encre: #816501; }
+[data-site="komeon"] { --fond: #fdf9dc; --bloc: #f8f0b5; --touche: #e8d872; --touche-encre: #776a01; }
+[data-site="tours2tours"] { --fond: #fff5e6; --bloc: #ffe6be; --touche: #f7c97a; --touche-encre: #875f02; }
+[data-site="openbots"] { --fond: #f0f7fe; --bloc: #d5e9fe; --touche: #a6d1fe; --touche-encre: #1b69ad; }
+[data-site="superviseur"] { --fond: #e8fafe; --bloc: #c0f0fd; --touche: #7bdcf5; --touche-encre: #077185; }
+[data-site="steamplus"] { --fond: #f3f5fe; --bloc: #dee5fe; --touche: #bacaff; --touche-encre: #4e60b1; }
+[data-site="multi-motors"] { --fond: #fef4eb; --bloc: #fee0c8; --touche: #fcbd8a; --touche-encre: #985402; }
+[data-site="fix-my-drone"] { --fond: #fff3ef; --bloc: #feded5; --touche: #ffb9a5; --touche-encre: #a6482f; }
+[data-site="tete-de-piaf"] { --fond: #fff4e8; --bloc: #ffe2c0; --touche: #f7c382; --touche-encre: #8e5b01; }
+[data-site="127il"] { --fond: #fff2f4; --bloc: #fedce1; --touche: #feb5c1; --touche-encre: #a5435a; }
+[data-site="radio"] { --fond: #fef2f8; --bloc: #ffdaee; --touche: #fab3dc; --touche-encre: #9b467b; }
+[data-site="diligence"] { --fond: #fef3f2; --bloc: #ffdddc; --touche: #ffb7b5; --touche-encre: #a74449; }
+[data-site="cursorhunter"] { --fond: #f6f4ff; --bloc: #e6e2fe; --touche: #cdc3fe; --touche-encre: #6a57ab; }
+[data-site="pensee-nocturne"] { --fond: #fcf2ff; --bloc: #f5dcfd; --touche: #e7b8f6; --touche-encre: #874e99; }
+[data-site="inskin"] { --fond: #e9fbf0; --bloc: #c9f2da; --touche: #92e0b6; --touche-encre: #04764c; }
 
-/* La page reste blanche : la couleur est une accentuation, jamais un fond.
-   Une ligne sous le titre, le bouton principal, et la ligne d'une carte au survol. */
+/* Le fond de la page prend la teinte pâle du projet ou de l'activité, les cartes restent blanches.
+   La touche va sous le titre, sur le bouton principal et au survol ; l'encre sur les liens. */
+html[data-site] body,
+html[data-site] .foot { background: var(--fond); }
+
+html[data-site] .prose-card a:not([class]) {
+  color: var(--touche-encre);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+html[data-site] .nav-pill:hover { background: var(--bloc); }
+
+html[data-site] :focus-visible { outline-color: var(--touche-encre); }
+
 html[data-site] .page-title::after {
   content: "";
   display: block;

@@ -50,3 +50,11 @@ Les projets sont déclarés dans `src/content/projets/<slug>.md` avec le frontma
 * `lien`: URL externe
 * `ordre`: entier pour le tri sur la page d'accueil (plus petit = plus haut)
 * `brouillon`: booléen (`false` pour publication)
+
+---
+
+## 🎨 Couleurs
+
+* `src/styles/couleurs.css` porte la palette Seeworld (source : `seeworld.css` du dépôt SeeWorld). `couleur="openbots"` sur `<Base>` donne à la page le fond pâle du projet, les cartes restent blanches.
+* L'accueil, le blog, le contact et l'agenda restent sans couleur ; les logos sont toujours monochromes.
+* L'agenda affiche le mois en cours et les deux suivants, calculés dans le navigateur : rien à mettre à jour à la main.

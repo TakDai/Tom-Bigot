@@ -40,7 +40,7 @@ function formaterDate(d: Date) {
 ---
 
 <Base titre={titre} description={description} type="article" publie={date} jsonLd={articleLd}>
-  <main class="prose-screen">
+  <div class="prose-screen">
     <div class="retour-bar">
       <a href="/blog" class="nav-pill">&larr; Tous les articles</a>
     </div>
@@ -76,7 +76,7 @@ function formaterDate(d: Date) {
       <a href="/blog" class="nav-pill">&larr; Retour aux articles du blog</a>
       <a href="/contact" class="btn-noir">Échanger à propos de cet article &rarr;</a>
     </div>
-  </main>
+  </div>
 </Base>
 
 <style>
@@ -109,7 +109,7 @@ function formaterDate(d: Date) {
     font: 700 11px var(--font);
     letter-spacing: 0.12em;
     text-transform: uppercase;
-    color: rgba(0, 0, 0, 0.55);
+    color: rgba(0, 0, 0, 0.66);
   }
 
   .meta-sep {

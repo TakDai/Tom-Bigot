@@ -69,7 +69,7 @@ const ficheLd = [
 ---
 
 <Base titre={`${titre} : ${domaines.slice(0, 2).join(", ") || "projet"}`} description={resume} sansNav={true} couleur={projet.id} type="article" jsonLd={ficheLd}>
-  <main class="prose-screen">
+  <div class="prose-screen">
     <div class="retour-bar">
       <a href="/#projets" class="nav-pill">&larr; Retour aux projets</a>
     </div>
@@ -140,7 +140,7 @@ const ficheLd = [
         {autres.map((p) => <li><a class="nav-pill" href={`/projets/${p.id}`}>{p.titre}</a></li>)}
       </ul>
     </nav>
-  </main>
+  </div>
 </Base>
 
 <style>
@@ -298,6 +298,9 @@ const ficheLd = [
   }
 
   .contenu-markdown :global(table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
     width: 100%;
     border-collapse: collapse;
     margin: 16px 0 24px;

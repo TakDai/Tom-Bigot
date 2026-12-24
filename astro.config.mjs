@@ -5,6 +5,8 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://tom-bigot.fr',
   trailingSlash: 'ignore',
+  // Thème clair : les blocs de code sont posés sur un fond clair
+  markdown: { shikiConfig: { theme: 'github-light' } },
   integrations: [
     sitemap({
       // Pages techniques (régie, incrustation OBS, redirections) : hors sitemap
