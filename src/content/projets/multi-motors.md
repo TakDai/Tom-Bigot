@@ -6,7 +6,6 @@ statut: "en cours"
 annee: 2026
 domaines: ["Drones FPV", "Moteurs Brushless", "Comparateur", "Data Pipeline", "Scraping Python"]
 lien: https://multi-motors.fr
-github: https://github.com/TakDai/Multi-Motors
 ordre: 10
 ---
 

@@ -6,7 +6,6 @@ statut: "réalisé"
 annee: 2025
 domaines: ["Communauté Locale", "Tours & Touraine", "Discord & Échanges", "Sorties Réelles & Événements", "Web & SEEWORLD"]
 lien: "https://lestourangeaux.fr"
-github: "https://github.com/TakDai/LesTourangeaux"
 ordre: 100
 ---
 

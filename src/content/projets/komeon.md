@@ -6,7 +6,6 @@ statut: "en cours"
 annee: 2026
 domaines: ["Discussion Instantanée", "Messagerie Vocale & SFU", "Intercom Régie", "FastAPI / WebSockets", "LiveKit / WebRTC", "C# Avalonia"]
 lien: "https://komeon.fr"
-github: "https://github.com/TakDai/Komeon"
 ordre: 70
 ---
 
