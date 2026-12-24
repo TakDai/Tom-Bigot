@@ -90,7 +90,7 @@ export const postsBase: PostActualite[] = [
     sourceUrl: 'https://github.com/TakDai/Inskin',
     badgeType: 'NOUVELLE VERSION',
     tags: ['Android Kotlin', 'Dangerous Things', 'NFC/RFID'],
-    logo: '/assets/logos/inskin.png',
+    logo: '/assets/logos/inskin.svg',
     projetId: 'inskin',
     lienGitHub: 'https://github.com/TakDai/Inskin',
   },
@@ -261,7 +261,7 @@ export async function getFilActualites(): Promise<PostActualite[]> {
           if (!exists) {
             let logo = '/assets/logo-tb.svg';
             if (shortRepo.toLowerCase().includes('multi-motors')) logo = '/assets/logos/multi-motors.svg';
-            else if (shortRepo.toLowerCase().includes('inskin')) logo = '/assets/logos/inskin.png';
+            else if (shortRepo.toLowerCase().includes('inskin')) logo = '/assets/logos/inskin.svg';
             else if (shortRepo.toLowerCase().includes('tete-de-piaf')) logo = '/assets/logos/tdp.png';
             else if (shortRepo.toLowerCase().includes('127il')) logo = '/assets/logos/127il.svg';
 

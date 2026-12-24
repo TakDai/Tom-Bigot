@@ -21,7 +21,7 @@ const meta = [nature, statut, annee].filter(Boolean).join(' · ');
 const logoMap: Record<string, string> = {
   '127il': '/assets/logos/127il.svg',
   'fix-my-drone': '/assets/logos/fix-my-drone.svg',
-  'inskin': '/assets/logos/inskin.png',
+  'inskin': '/assets/logos/inskin.svg',
   'komeon': '/assets/logos/komeon.png',
   'lestourangeaux': '/assets/logos/lestourangeaux.svg',
   'multi-motors': '/assets/logos/multi-motors.svg',
@@ -68,7 +68,7 @@ const ficheLd = [
 ];
 ---
 
-<Base titre={`${titre} : ${domaines.slice(0, 2).join(", ") || "projet"}`} description={resume} sansNav={true} type="article" jsonLd={ficheLd}>
+<Base titre={`${titre} : ${domaines.slice(0, 2).join(", ") || "projet"}`} description={resume} sansNav={true} couleur={projet.id} type="article" jsonLd={ficheLd}>
   <main class="prose-screen">
     <div class="retour-bar">
       <a href="/#projets" class="nav-pill">&larr; Retour aux projets</a>

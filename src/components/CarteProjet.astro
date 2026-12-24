@@ -12,7 +12,7 @@ const meta = [nature, statut, annee].filter(Boolean).join(' · ');
 const logoMap: Record<string, string> = {
   '127il': '/assets/logos/127il.svg',
   'fix-my-drone': '/assets/logos/fix-my-drone.svg',
-  'inskin': '/assets/logos/inskin.png',
+  'inskin': '/assets/logos/inskin.svg',
   'komeon': '/assets/logos/komeon.png',
   'lestourangeaux': '/assets/logos/lestourangeaux.svg',
   'multi-motors': '/assets/logos/multi-motors.svg',
@@ -29,7 +29,7 @@ const logoMap: Record<string, string> = {
 const logoUrl = logoMap[projet.id];
 ---
 
-<a class="carte-projet" href={`/projets/${projet.id}`}>
+<a class="carte-projet" data-site={projet.id} href={`/projets/${projet.id}`}>
   <span class="carte-ext">↗</span>
 
   <div class="carte-haut">
@@ -63,7 +63,7 @@ const logoUrl = logoMap[projet.id];
     padding: 22px 20px 18px;
     border: 2px dashed var(--dash);
     border-radius: 12px;
-    background: var(--paper);
+    background: var(--bloc, var(--paper));
     text-decoration: none;
     position: relative;
     cursor: pointer;
@@ -112,7 +112,6 @@ const logoUrl = logoMap[projet.id];
     border: 2px dashed rgba(0, 0, 0, 0.2);
     border-radius: 8px;
     padding: 4px;
-    background: #fafafa;
   }
 
   .carte-logo img {
