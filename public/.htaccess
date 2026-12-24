@@ -109,33 +109,34 @@ AddDefaultCharset UTF-8
   RewriteCond %{HTTP:X-Forwarded-Proto} !https
   RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 
-  # 6.4 Sous-domaines Organisation : Ciné-Off -> Page dédiée exclusive
-  RewriteCond %{HTTP_HOST} ^(cine-off|cineoff|xn--cin-off-cya)\.tom-bigot\.fr$ [NC]
-  RewriteRule ^$ /agenda/cine-off/ [R=302,L]
+  # 6.7 Une adresse par contenu : tout se lit sur tom-bigot.fr, les sous-domaines y mènent.
+  # Noms à communiquer : cinema, fpv, dev, agenda. Les autres sont gardés pour les anciens liens.
+  RewriteCond %{HTTP_HOST} ^www\.tom-bigot\.fr$ [NC]
+  RewriteRule ^(.*)$ https://tom-bigot.fr/$1 [R=301,L]
 
-  # 6.5 Sous-domaines Organisation : Cinémas Les Studios -> Page dédiée exclusive
-  RewriteCond %{HTTP_HOST} ^(studios|les-studios|lesstudios)\.tom-bigot\.fr$ [NC]
-  RewriteRule ^$ /agenda/les-studios/ [R=302,L]
+  # Cinéma : cabine, Ciné-Off, Les Studios
+  RewriteCond %{HTTP_HOST} ^(cinema|cine|cine-off|cineoff|xn--cin-off-cya|studios|les-studios|lesstudios)\.tom-bigot\.fr$ [NC]
+  RewriteRule ^$ https://tom-bigot.fr/projectionniste/ [R=302,L]
 
-  # 6.6 Sous-domaine Organisation : Administration / Superviseur -> Console dédiée
-  RewriteCond %{HTTP_HOST} ^(admin|superviseur)\.tom-bigot\.fr$ [NC]
-  RewriteRule ^$ /agenda/admin/ [R=302,L]
-
-  # 6.7 Sous-domaines Drone FPV & Devis -> Portail devis & tournage dédié
+  # Tournages et devis en drone FPV
   RewriteCond %{HTTP_HOST} ^(fpv|drone)\.tom-bigot\.fr$ [NC]
-  RewriteRule ^$ /agenda/fpv/ [R=302,L]
+  RewriteRule ^$ https://tom-bigot.fr/pilote-fpv/ [R=302,L]
 
-  # 6.8 Sous-domaines Génériques Cabine Cinéma (cine.tom-bigot.fr & cinema.tom-bigot.fr)
-  RewriteCond %{HTTP_HOST} ^(cine|cinema)\.tom-bigot\.fr$ [NC]
-  RewriteRule ^$ /agenda#agenda-cinema [R=302,NE,L]
-
-  # 6.9 Sous-domaine Développement (dev.tom-bigot.fr)
+  # Développement
   RewriteCond %{HTTP_HOST} ^dev\.tom-bigot\.fr$ [NC]
-  RewriteRule ^$ /developpement/ [R=302,L]
+  RewriteRule ^$ https://tom-bigot.fr/developpement/ [R=302,L]
 
-  # 6.10 Sous-domaine Agenda général (agenda.tom-bigot.fr)
+  # Agenda
   RewriteCond %{HTTP_HOST} ^agenda\.tom-bigot\.fr$ [NC]
-  RewriteRule ^$ /agenda/ [R=302,L]
+  RewriteRule ^$ https://tom-bigot.fr/agenda/ [R=302,L]
+
+  # Superviseur : la fiche du projet
+  RewriteCond %{HTTP_HOST} ^superviseur\.tom-bigot\.fr$ [NC]
+  RewriteRule ^$ https://tom-bigot.fr/projets/superviseur/ [R=302,L]
+
+  # Toute autre page demandée sur un de ces noms garde son chemin
+  RewriteCond %{HTTP_HOST} ^(admin|cinema|cine|cine-off|cineoff|xn--cin-off-cya|studios|les-studios|lesstudios|fpv|drone|dev|agenda|superviseur)\.tom-bigot\.fr$ [NC]
+  RewriteRule ^(.*)$ https://tom-bigot.fr/$1 [R=302,L]
 
   # 6.11 Sous-domaine Live & Régie Directe (live.tom-bigot.fr & 127il.tom-bigot.fr)
   RewriteCond %{HTTP_HOST} ^(live|stream|127il)\.tom-bigot\.fr$ [NC]

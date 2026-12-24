@@ -33,7 +33,6 @@ export const postsBase: PostActualite[] = [
     logo: '/assets/logos/openbots.png',
     projetId: 'openbots',
     lienSite: 'https://openbots.fr',
-    lienGitHub: 'https://github.com/TakDai/OpenBots',
   },
   {
     id: 'multi-motors-maj-nov',
@@ -49,7 +48,6 @@ export const postsBase: PostActualite[] = [
     logo: '/assets/logos/multi-motors.svg',
     projetId: 'multi-motors',
     lienSite: 'https://multi-motors.fr',
-    lienGitHub: 'https://github.com/TakDai/Multi-Motors',
   },
   {
     id: 'komeon-vps-prod',
@@ -65,7 +63,6 @@ export const postsBase: PostActualite[] = [
     logo: '/assets/logos/komeon.png',
     projetId: 'komeon',
     lienSite: 'https://komeon.fr',
-    lienGitHub: 'https://github.com/TakDai/Komeon',
   },
   {
     id: 'multi-motors-veille',
@@ -81,7 +78,6 @@ export const postsBase: PostActualite[] = [
     logo: '/assets/logos/multi-motors.svg',
     projetId: 'multi-motors',
     lienSite: 'https://multi-motors.fr',
-    lienGitHub: 'https://github.com/TakDai/Multi-Motors',
   },
   {
     id: 'inskin-pc-unlock',
@@ -94,7 +90,7 @@ export const postsBase: PostActualite[] = [
     sourceUrl: 'https://github.com/TakDai/Inskin',
     badgeType: 'NOUVELLE VERSION',
     tags: ['Android Kotlin', 'Dangerous Things', 'NFC/RFID'],
-    logo: '/assets/logos/inskin.png',
+    logo: '/assets/logos/inskin.svg',
     projetId: 'inskin',
     lienGitHub: 'https://github.com/TakDai/Inskin',
   },
@@ -143,7 +139,6 @@ export const postsBase: PostActualite[] = [
     logo: '/assets/logos/openbots.png',
     projetId: 'openbots',
     lienSite: 'https://openbots.fr',
-    lienGitHub: 'https://github.com/TakDai/OpenBots',
   },
   {
     id: 'superviseur-failover',
@@ -153,12 +148,11 @@ export const postsBase: PostActualite[] = [
     sourceType: 'projet',
     sourceNom: 'GitHub (@TakDai/Superviseur)',
     sourceIcon: '🖥️',
-    sourceUrl: 'https://github.com/TakDai/Superviseur',
+    sourceUrl: '/projets/superviseur/',
     badgeType: 'ARCHITECTURE SYSTÈME',
     tags: ['.NET 8', 'Avalonia', 'DevOps'],
     logo: '/assets/logos/superviseur.svg',
     projetId: 'superviseur',
-    lienGitHub: 'https://github.com/TakDai/Superviseur',
   },
   {
     id: 'fix-my-drone-pinouts',
@@ -173,7 +167,6 @@ export const postsBase: PostActualite[] = [
     tags: ['Pinouts', 'Électronique', 'FPV'],
     logo: '/assets/logos/fix-my-drone.svg',
     projetId: 'fix-my-drone',
-    lienGitHub: 'https://github.com/TakDai/fix-my-drone',
   },
   {
     id: 'pensee-nocturne-crypto',
@@ -189,7 +182,6 @@ export const postsBase: PostActualite[] = [
     logo: '/assets/logos/pensee-nocturne.svg',
     projetId: 'pensee-nocturne',
     lienSite: 'https://pensées-nocturnes.fr',
-    lienGitHub: 'https://github.com/TakDai/Pens-e-Nocturne',
   },
   {
     id: 'komeon-livekit',
@@ -205,7 +197,6 @@ export const postsBase: PostActualite[] = [
     logo: '/assets/logos/komeon.png',
     projetId: 'komeon',
     lienSite: 'https://komeon.fr',
-    lienGitHub: 'https://github.com/TakDai/Komeon',
   },
   {
     id: 'lestourangeaux-communaute',
@@ -221,7 +212,6 @@ export const postsBase: PostActualite[] = [
     logo: '/assets/logos/lestourangeaux.svg',
     projetId: 'lestourangeaux',
     lienSite: 'https://lestourangeaux.fr',
-    lienGitHub: 'https://github.com/TakDai/lestourangeaux',
   }
 ];
 
@@ -271,7 +261,7 @@ export async function getFilActualites(): Promise<PostActualite[]> {
           if (!exists) {
             let logo = '/assets/logo-tb.svg';
             if (shortRepo.toLowerCase().includes('multi-motors')) logo = '/assets/logos/multi-motors.svg';
-            else if (shortRepo.toLowerCase().includes('inskin')) logo = '/assets/logos/inskin.png';
+            else if (shortRepo.toLowerCase().includes('inskin')) logo = '/assets/logos/inskin.svg';
             else if (shortRepo.toLowerCase().includes('tete-de-piaf')) logo = '/assets/logos/tdp.png';
             else if (shortRepo.toLowerCase().includes('127il')) logo = '/assets/logos/127il.svg';
 

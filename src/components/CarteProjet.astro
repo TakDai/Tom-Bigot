@@ -12,7 +12,7 @@ const meta = [nature, statut, annee].filter(Boolean).join(' · ');
 const logoMap: Record<string, string> = {
   '127il': '/assets/logos/127il.svg',
   'fix-my-drone': '/assets/logos/fix-my-drone.svg',
-  'inskin': '/assets/logos/inskin.png',
+  'inskin': '/assets/logos/inskin.svg',
   'komeon': '/assets/logos/komeon.png',
   'lestourangeaux': '/assets/logos/lestourangeaux.svg',
   'multi-motors': '/assets/logos/multi-motors.svg',
@@ -29,7 +29,7 @@ const logoMap: Record<string, string> = {
 const logoUrl = logoMap[projet.id];
 ---
 
-<a class="carte-projet" href={`/projets/${projet.id}`}>
+<a class="carte-projet" data-site={projet.id} href={`/projets/${projet.id}`}>
   <span class="carte-ext">↗</span>
 
   <div class="carte-haut">
@@ -80,6 +80,23 @@ const logoUrl = logoMap[projet.id];
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
   }
 
+  /* Au survol, une petite ligne dans la couleur du projet. */
+  .carte-nom::after {
+    content: "";
+    display: block;
+    width: 0;
+    height: 4px;
+    margin-top: 6px;
+    border-radius: 2px;
+    background: var(--touche);
+    transition: width 0.2s ease;
+  }
+
+  .carte-projet:hover .carte-nom::after,
+  .carte-projet:focus-visible .carte-nom::after {
+    width: 40px;
+  }
+
   .carte-ext {
     position: absolute;
     top: 10px;
@@ -112,7 +129,6 @@ const logoUrl = logoMap[projet.id];
     border: 2px dashed rgba(0, 0, 0, 0.2);
     border-radius: 8px;
     padding: 4px;
-    background: #fafafa;
   }
 
   .carte-logo img {

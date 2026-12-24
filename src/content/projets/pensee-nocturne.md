@@ -6,7 +6,6 @@ statut: "en cours"
 annee: 2026
 domaines: ["Journal Intime", "Sécurité & Chiffrement", "Carnet de Bord", "Web Crypto API", "React", "TypeScript"]
 lien: "https://pensées-nocturnes.fr"
-github: "https://github.com/TakDai/Pens-e-Nocturne"
 ordre: 60
 ---
 

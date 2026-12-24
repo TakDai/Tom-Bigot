@@ -6,7 +6,6 @@ statut: "en cours"
 annee: 2026
 domaines: ["Gestionnaire de Bots", "Discord.py", "Python", "Cloud PaaS", "Docker", "PostgreSQL", "Lavalink"]
 lien: "https://openbots.fr"
-github: "https://github.com/TakDai/OpenBots"
 ordre: 30
 ---
 

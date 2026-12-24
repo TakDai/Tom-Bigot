@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css';
+import '../styles/couleurs.css';
 
 interface Props {
   titre?: string;
@@ -15,6 +16,8 @@ interface Props {
   jsonLd?: Record<string, unknown> | Record<string, unknown>[];
   /** Exclure la page des moteurs de recherche */
   noindex?: boolean;
+  /** Couleur de la page : une activité (« drone ») ou un projet (« openbots »), voir couleurs.css */
+  couleur?: string;
 }
 
 const {
@@ -26,6 +29,7 @@ const {
   publie,
   jsonLd,
   noindex = false,
+  couleur,
 } = Astro.props;
 
 const urlPage = new URL(Astro.url.pathname, Astro.site).href;
@@ -73,7 +77,7 @@ const chemin = Astro.url.pathname;
 ---
 
 <!doctype html>
-<html lang="fr">
+<html lang="fr" data-site={couleur}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
