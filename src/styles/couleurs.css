@@ -16,8 +16,8 @@
 [data-site="openbots"] { --fond: #f0f7fe; --bloc: #d5e9fe; --touche: #a6d1fe; --touche-encre: #1b69ad; }
 [data-site="superviseur"] { --fond: #e8fafe; --bloc: #c0f0fd; --touche: #7bdcf5; --touche-encre: #077185; }
 [data-site="steamplus"] { --fond: #f3f5fe; --bloc: #dee5fe; --touche: #bacaff; --touche-encre: #4e60b1; }
-[data-site="multi-motors"] { --fond: #fef4eb; --bloc: #fee0c8; --touche: #fcbd8a; --touche-encre: #985402; }
-[data-site="fix-my-drone"] { --fond: #fff3ef; --bloc: #feded5; --touche: #ffb9a5; --touche-encre: #a6482f; }
+[data-site="multi-motors"] { --fond: #ffffff; --bloc: #ededed; --touche: #d4d4d4; --touche-encre: #000000; }
+[data-site="fix-my-drone"] { --fond: #ffffff; --bloc: #ededed; --touche: #d4d4d4; --touche-encre: #000000; }
 [data-site="tete-de-piaf"] { --fond: #fff4e8; --bloc: #ffe2c0; --touche: #f7c382; --touche-encre: #8e5b01; }
 [data-site="127il"] { --fond: #fff2f4; --bloc: #fedce1; --touche: #feb5c1; --touche-encre: #a5435a; }
 [data-site="radio"] { --fond: #fef2f8; --bloc: #ffdaee; --touche: #fab3dc; --touche-encre: #9b467b; }
