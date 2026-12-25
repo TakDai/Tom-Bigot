@@ -199,20 +199,9 @@ const transitionVariants = [
   <script is:inline src="/saisons.js" defer></script>
   <section class="hero-video-screen" id="top">
     <div class="video-container">
-      <video
-        id="heroVideo"
-        class="video-element"
-        autoplay
-        loop
-        muted
-        playsinline
-        preload="auto"
-        poster="/favicon.svg"
-      >
-        <source src="/assets/videos/hero_event.webm" type="video/webm" />
-        <source src="/assets/videos/hero_tours.webm" type="video/webm" />
-        <source src="/assets/hero.mp4" type="video/mp4" />
-      </video>
+      <!-- Vol au drone de Tom Bigot. L'image fixe s'affiche tout de suite ; la vidéo se pose dessus quand elle joue. -->
+      <img class="video-element" src="/assets/fond-drone.webp" alt="" width="1600" height="897" decoding="async" />
+      <div class="video-drone" id="videoDrone" data-video="oM3K4wWZh_I" data-debut="1" data-fin="61"></div>
       <div class="video-overlay"></div>
     </div>
 
@@ -220,7 +209,7 @@ const transitionVariants = [
       <!-- Portrait en incrustation naturelle (fondu vaporeux sans contour artificiel) -->
       <div class="hero-portrait-blend">
         <img
-          src="/assets/tom-bigot-portrait.webp"
+          src="/assets/tom-bigot-portrait.webp?v=2"
           alt="Tom Bigot, télépilote de drone et production audiovisuelle"
           class="hero-portrait-img"
           width="760"
@@ -883,6 +872,61 @@ const transitionVariants = [
     import Lenis from 'lenis';
     import 'lenis/dist/lenis.css';
 
+    /* Fond de l'accueil : la vidéo est chez YouTube (compte de Tom), sans son ni commandes.
+       Elle reste cachée tant qu'elle ne joue pas vraiment : ni titre, ni bouton, ni écran noir. */
+    function initVideoDrone(hero: HTMLElement) {
+      const boite = document.getElementById('videoDrone');
+      const economie = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+      if (!boite || economie) return;
+      const { video = '', debut = '0', fin = '0' } = boite.dataset;
+      const origine = 'https://www.youtube-nocookie.com';
+      let cadre: HTMLIFrameElement | null = null;
+      let montre = 0;
+      let visible = true;
+
+      const envoyer = (message: Record<string, unknown>) =>
+        cadre?.contentWindow?.postMessage(JSON.stringify({ id: 'videoDrone', channel: 'widget', ...message }), origine);
+      const commander = (func: string, ...args: unknown[]) => envoyer({ event: 'command', func, args });
+
+      window.addEventListener('message', (e) => {
+        if (e.origin !== origine || !cadre || e.source !== cadre.contentWindow) return;
+        let info: { playerState?: number; currentTime?: number } | undefined;
+        try { info = JSON.parse(e.data).info; } catch { return; }
+        if (!info || typeof info !== 'object') return;
+        if (info.playerState === 1 && !montre) {
+          // Le lecteur affiche le titre trois secondes au démarrage : on attend qu'il parte.
+          montre = window.setTimeout(() => boite.classList.add('joue'), 3600);
+        } else if (info.playerState === 2 || info.playerState === 0) {
+          clearTimeout(montre);
+          montre = 0;
+          boite.classList.remove('joue');
+        }
+        // Retour au début avant la dernière image, sinon YouTube propose d'autres vidéos.
+        if ((info.currentTime ?? 0) >= Number(fin)) commander('seekTo', Number(debut), true);
+      });
+
+      const poser = () => {
+        cadre = document.createElement('iframe');
+        cadre.src = `${origine}/embed/${video}?autoplay=1&mute=1&controls=0&playsinline=1&rel=0&disablekb=1&fs=0&iv_load_policy=3&start=${debut}&enablejsapi=1&origin=${encodeURIComponent(location.origin)}`;
+        cadre.allow = 'autoplay';
+        cadre.tabIndex = -1;
+        cadre.title = 'Vol au drone, vidéo de fond';
+        cadre.referrerPolicy = 'strict-origin-when-cross-origin';
+        cadre.addEventListener('load', () => {
+          const appel = window.setInterval(() => envoyer({ event: 'listening' }), 400);
+          setTimeout(() => clearInterval(appel), 6000);
+        });
+        boite.append(cadre);
+        new IntersectionObserver(([x]) => {
+          if (x.isIntersecting === visible) return;
+          visible = x.isIntersecting;
+          commander(visible ? 'playVideo' : 'pauseVideo');
+        }, { threshold: 0.1 }).observe(hero);
+      };
+      if (document.readyState === 'complete') poser();
+      else window.addEventListener('load', poser, { once: true });
+    }
+
     function initPage() {
       const sections = document.querySelectorAll('.project-fullscreen-section');
       const timelineNodes = document.querySelectorAll('.timeline-node-item');
@@ -1062,7 +1106,6 @@ const transitionVariants = [
 
       // 4. Gestionnaire vidéo haute performance (lecture automatique fluide au défilement)
       const projectSections = Array.from(document.querySelectorAll('.project-fullscreen-section'));
-      const heroVideo = document.getElementById('heroVideo') as HTMLVideoElement | null;
 
       const sectionObserver = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
@@ -1086,18 +1129,7 @@ const transitionVariants = [
 
       projectSections.forEach((sec) => sectionObserver.observe(sec));
 
-      if (hero && heroVideo) {
-        const heroObserver = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              if (heroVideo.paused) heroVideo.play().catch(() => {});
-            } else {
-              if (!heroVideo.paused) heroVideo.pause();
-            }
-          });
-        }, { threshold: 0.10 });
-        heroObserver.observe(hero);
-      }
+      if (hero) initVideoDrone(hero);
 
       // 5. Navigation fluide au clic gérée par Lenis
       document.querySelectorAll('a[href^="#"]').forEach((link) => {
@@ -1295,6 +1327,30 @@ const transitionVariants = [
     object-position: center;
     filter: grayscale(100%) contrast(1.15) brightness(0.65);
     transform: scale(1.02);
+  }
+
+  /* La vidéo couvre l'écran quel que soit son format, et déborde pour garder son bandeau hors du cadre. */
+  .video-drone {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: max(100%, 177.78svh);
+    aspect-ratio: 16 / 9;
+    transform: translate(-50%, -50%) scale(1.18);
+    opacity: 0;
+    transition: opacity 1.4s ease;
+    pointer-events: none;
+    filter: grayscale(100%) contrast(1.15) brightness(0.65);
+  }
+
+  .video-drone.joue {
+    opacity: 1;
+  }
+
+  .video-drone :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
   }
 
   .video-overlay {
