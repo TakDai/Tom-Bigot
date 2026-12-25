@@ -135,7 +135,7 @@ const projets = [
     b.type = 'button';
     b.dataset.j = String(i);
     b.innerHTML = `<small>${dire(d, { weekday: 'short' }).replace('.', '')}</small>${d.getDate()}<small>${dire(d, { month: 'short' }).replace('.', '')}</small>`;
-    b.setAttribute('aria-label', long(d));
+    b.title = long(d);
     dates.append(b);
     lignes.forEach((l, k) => {
       const c = document.createElement('button');
