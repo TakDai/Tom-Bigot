@@ -191,6 +191,12 @@ const transitionVariants = [
 
 <Base sansNav={true} titre="Portfolio" description="Tom Bigot — Portfolio d'ingénierie, systèmes embarqués, drones FPV & développement logiciel.">
   <!-- ================= ACCUEIL VIDÉO PLEIN FORMAT ÉVÉNEMENTIEL & AUDIOVISUEL ================= -->
+  <!-- Décors de saison et de fête, par-dessus la vidéo : voir public/saisons.js. -->
+  <link rel="stylesheet" href="/saisons.css" />
+  <script is:inline>
+    window.SAISONS = { scene: '.hero-video-screen', sombre: true, z: 2, deco: 10, accroche: ['.btn-hero-primary', '.btn-hero-secondary', '.emblem-card-frame', '.section-content .btn-primary'], neige: ['.emblem-card-frame'] };
+  </script>
+  <script is:inline src="/saisons.js" defer></script>
   <section class="hero-video-screen" id="top">
     <div class="video-container">
       <video
