@@ -89,7 +89,7 @@ const projects = [
     domaine: 'Chaîne Twitch · Sortie Flux & Création Directe',
     date: "Aujourd'hui · Actif",
     desc: "Chaîne Twitch et régie de sortie flux directe dédiée au streaming multi-projets : sessions de live coding et d'ingénierie, création musicale et chant en direct, fabrication maker et partages d'expériences sans filtre.",
-    logo: '/assets/logos/127il.svg?v=5',
+    logo: '/assets/logos/127il.svg?v=6',
     video: '/assets/videos/127il.webm',
     lien: '/projets/127il',
     site: 'https://live.tom-bigot.fr',
@@ -220,11 +220,12 @@ const transitionVariants = [
       <!-- Portrait en incrustation naturelle (fondu vaporeux sans contour artificiel) -->
       <div class="hero-portrait-blend">
         <img
-          src="/assets/profile_feathered.webp"
-          alt="Tom Bigot — Télépilote de drone & Production audiovisuelle"
+          src="/assets/tom-bigot-portrait.webp"
+          alt="Tom Bigot, télépilote de drone et production audiovisuelle"
           class="hero-portrait-img"
-          width="320"
-          height="340"
+          width="760"
+          height="904"
+          fetchpriority="high"
           loading="eager"
           decoding="async"
         />
@@ -1330,8 +1331,9 @@ const transitionVariants = [
   }
 
   .hero-portrait-img {
-    width: clamp(220px, 26vw, 340px);
-    height: auto;
+    height: clamp(230px, 46svh, 430px);
+    width: auto;
+    max-width: 86vw;
     display: block;
     object-fit: contain;
     pointer-events: none;

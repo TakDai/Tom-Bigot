@@ -24,7 +24,7 @@ const {
   titre,
   description = 'Tom Bigot — Développeur, créateur technique & ingénieur systèmes. Portfolio et blog technique.',
   sansNav = false,
-  image = '/assets/tom-bigot-full.jpg',
+  image = '/assets/tom-bigot-full.jpg?v=2',
   type = 'website',
   publie,
   jsonLd,
@@ -39,7 +39,7 @@ const personne = {
   '@id': 'https://tom-bigot.fr/#tom-bigot',
   name: 'Tom Bigot',
   url: 'https://tom-bigot.fr/',
-  image: 'https://tom-bigot.fr/assets/tom-bigot-full.jpg',
+  image: 'https://tom-bigot.fr/assets/tom-bigot-full.jpg?v=2',
   email: 'mailto:contact@tom-bigot.fr',
   jobTitle: 'Développeur, Opérateur Projectionniste & Pilote Drone FPV',
   worksFor: { '@type': 'Organization', name: 'SEEWORLD', url: 'https://seeworld.fr/' },
@@ -84,10 +84,9 @@ const chemin = Astro.url.pathname;
     <title>{titreComplet}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={urlPage} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=2" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
     <link rel="alternate" type="application/rss+xml" title="Flux RSS de Tom Bigot" href="/rss.xml" />
     <meta name="author" content="Tom Bigot" />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1'} />
