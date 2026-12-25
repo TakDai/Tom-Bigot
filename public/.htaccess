@@ -110,13 +110,9 @@ AddDefaultCharset UTF-8
   RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
 
   # 6.7 Une adresse par contenu : tout se lit sur tom-bigot.fr, les sous-domaines y mènent.
-  # Noms à communiquer : cinema, fpv, dev, agenda. Les autres sont gardés pour les anciens liens.
+  # Noms à communiquer : fpv, dev, dispo. Les autres sont gardés pour les anciens liens.
   RewriteCond %{HTTP_HOST} ^www\.tom-bigot\.fr$ [NC]
   RewriteRule ^(.*)$ https://tom-bigot.fr/$1 [R=301,L]
-
-  # Cinéma : cabine, Ciné-Off, Les Studios
-  RewriteCond %{HTTP_HOST} ^(cinema|cine|cine-off|cineoff|xn--cin-off-cya|studios|les-studios|lesstudios)\.tom-bigot\.fr$ [NC]
-  RewriteRule ^$ https://tom-bigot.fr/projectionniste/ [R=302,L]
 
   # Tournages et devis en drone FPV
   RewriteCond %{HTTP_HOST} ^(fpv|drone)\.tom-bigot\.fr$ [NC]
@@ -130,12 +126,16 @@ AddDefaultCharset UTF-8
   RewriteCond %{HTTP_HOST} ^agenda\.tom-bigot\.fr$ [NC]
   RewriteRule ^$ https://tom-bigot.fr/agenda/ [R=302,L]
 
-  # Superviseur : la fiche du projet
+  # Disponibilités : la page sert les employeurs, dispo.tom-bigot.fr y mène
+  RewriteCond %{HTTP_HOST} ^dispo\.tom-bigot\.fr$ [NC]
+  RewriteRule ^$ https://tom-bigot.fr/agenda/ [R=302,L]
+
+  # Superviseur : le projet a son adresse chez Seeworld
   RewriteCond %{HTTP_HOST} ^superviseur\.tom-bigot\.fr$ [NC]
-  RewriteRule ^$ https://tom-bigot.fr/projets/superviseur/ [R=302,L]
+  RewriteRule ^ https://superviseur.seeworld.fr/ [R=302,L]
 
   # Toute autre page demandée sur un de ces noms garde son chemin
-  RewriteCond %{HTTP_HOST} ^(admin|cinema|cine|cine-off|cineoff|xn--cin-off-cya|studios|les-studios|lesstudios|fpv|drone|dev|agenda|superviseur)\.tom-bigot\.fr$ [NC]
+  RewriteCond %{HTTP_HOST} ^(admin|fpv|drone|dev|agenda|dispo)\.tom-bigot\.fr$ [NC]
   RewriteRule ^(.*)$ https://tom-bigot.fr/$1 [R=302,L]
 
   # 6.11 Sous-domaine Live & Régie Directe (live.tom-bigot.fr & 127il.tom-bigot.fr)
