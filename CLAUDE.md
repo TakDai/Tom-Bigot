@@ -57,4 +57,12 @@ Les projets sont déclarés dans `src/content/projets/<slug>.md` avec le frontma
 
 * `src/styles/couleurs.css` porte la palette Seeworld (source : `seeworld.css` du dépôt SeeWorld). `couleur="openbots"` sur `<Base>` donne à la page le fond pâle du projet, les cartes restent blanches.
 * L'accueil, le blog, le contact et l'agenda restent sans couleur ; les logos sont toujours monochromes.
-* L'agenda affiche le mois en cours et les deux suivants, calculés dans le navigateur : rien à mettre à jour à la main.
+
+---
+
+## 📅 Disponibilités (`/agenda/`, `dispo.tom-bigot.fr`)
+
+* `public/agenda/api.php` : la seule partie serveur du site (PHP d'OVH). Les données vivent **hors du site**, dans `.donnees-agenda/` à côté du dossier du site : une mise en ligne ne les efface pas.
+* Le public ne reçoit que des dates et un état (« option », « pris »). Ne jamais y ajouter un nom, une note ou un titre d'événement.
+* `/agenda/gestion/` : entrée par un lien à usage unique envoyé à contact@tom-bigot.fr, sans mot de passe. Demandes, jours, agendas iCal reliés.
+* Essai local : `AGENDA_DONNEES=/tmp/agenda php -S localhost:8101 -t dist` après `npm run build`.

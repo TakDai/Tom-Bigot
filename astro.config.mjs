@@ -10,7 +10,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       // Pages techniques (régie, incrustation OBS, redirections) : hors sitemap
-      filter: (page) => !/\/(config|chat|live\/config|404)\/?$/.test(new URL(page).pathname),
+      filter: (page) => !/\/(config|chat|live\/config|agenda\/gestion|404)\/?$/.test(new URL(page).pathname),
     }),
   ],
 });

@@ -1,0 +1,157 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/agenda.css';
+---
+
+<Base titre="Gérer mon agenda" description="Gestion des disponibilités de Tom Bigot." noindex={true}>
+  <div class="ag" id="ag">
+    <a class="ag-retour" href="/agenda/">Voir la page publique</a>
+    <header class="ag-tete"><div><h1>Mon agenda</h1></div><button type="button" class="ag-bouton clair" id="sortir" hidden>Me déconnecter</button></header>
+    <p class="ag-avis" id="avis" role="status" hidden></p>
+
+    <section id="entree" class="bloc" hidden>
+      <p>Pour entrer, demande un lien : il arrive sur contact@tom-bigot.fr et marche une seule fois.</p>
+      <button type="button" class="ag-bouton" id="lien">Recevoir mon lien</button>
+    </section>
+
+    <div id="dedans" hidden>
+      <section class="bloc" id="b-publier">
+        <div class="ligne"><p id="etat-public"></p><button type="button" class="ag-bouton" id="publier"></button></div>
+      </section>
+
+      <section class="bloc" aria-labelledby="t-demandes"><h2 id="t-demandes">Demandes</h2><div id="demandes"></div></section>
+
+      <section class="bloc" aria-labelledby="t-jours">
+        <div class="ligne"><h2 id="t-jours">Mes jours</h2><div class="ag-nav"><button type="button" class="ag-rond" id="avant" aria-label="Mois précédents" disabled>←</button><button type="button" class="ag-rond" id="apres" aria-label="Mois suivants">→</button></div></div>
+        <p>Choisis des jours, puis dis s’ils sont pris. Tes notes restent privées.</p>
+        <div class="ag-mois" id="mois"></div>
+        <p class="ag-legende"><span><i class="libre"></i>Libre</span><span><i class="option"></i>En option</span><span><i class="pris"></i>Pris</span></p>
+        <div class="ag-barre" id="barre" hidden>
+          <span id="resume" aria-live="polite"></span>
+          <div><button type="button" class="ag-bouton" data-etat="pris">Pris</button><button type="button" class="ag-bouton" data-etat="option">En option</button><button type="button" class="ag-bouton" data-etat="libre">Libre</button><button type="button" class="ag-bouton clair" data-etat="auto" title="Suit les agendas reliés">Automatique</button></div>
+        </div>
+        <div id="notes"></div>
+      </section>
+
+      <section class="bloc" aria-labelledby="t-agendas">
+        <h2 id="t-agendas">Agendas reliés</h2>
+        <p>Relie ton agenda Google : tes jours occupés se marquent « pris » tout seuls, sans montrer pourquoi.</p>
+        <ul id="agendas"></ul>
+        <form id="relier" class="ag-form plat">
+          <label>Nom<input name="nom" maxlength="40" placeholder="Prestations" /></label>
+          <label>Adresse secrète au format iCal<input name="url" type="url" required placeholder="https://calendar.google.com/calendar/ical/…/basic.ics" autocomplete="off" /></label>
+          <label class="case"><input name="libres" type="checkbox" /> Compter aussi les événements marqués « Disponible »</label>
+          <div class="fin"><button class="ag-bouton">Relier cet agenda</button></div>
+          <details><summary>Où trouver cette adresse ?</summary><ol><li>Ouvre Google Agenda sur un ordinateur.</li><li>À gauche, clique sur les trois points à côté de ton agenda, puis sur « Paramètres et partage ».</li><li>Descends jusqu’à « Intégrer l’agenda » et copie « Adresse secrète au format iCal ».</li></ol></details>
+        </form>
+        <p class="ag-champ duree"><label for="duree">Une journée est prise à partir de</label><select id="duree"><option value="1">1 heure d’événements</option><option value="2">2 heures d’événements</option><option value="3">3 heures d’événements</option><option value="5">5 heures d’événements</option><option value="8">8 heures d’événements</option></select></p>
+      </section>
+    </div>
+  </div>
+</Base>
+
+<style>
+  .bloc{margin-bottom:clamp(40px,7vh,76px);display:grid;gap:16px;justify-items:start}
+  .bloc>*{max-width:100%}.bloc :global(.ag-mois),.bloc .ligne,#demandes,#notes,.ag-barre{width:100%}
+  .bloc h2{font-size:clamp(26px,2.8vw,38px)}
+  .ligne{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px}
+  #demandes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:14px}
+  #demandes :global(article){display:grid;gap:8px;align-content:start;padding:20px 22px;border:2px solid #000;border-radius:12px}
+  #demandes :global(article.vue){border:2px dashed rgba(0,0,0,.38)}
+  #demandes :global(h3){font-size:21px}
+  #demandes :global(.mot){white-space:pre-line;padding-left:14px;border-left:3px solid #000}
+  #demandes :global(textarea){width:100%;min-height:46px;padding:10px 14px;border:1px solid #767676;border-radius:8px;font:400 17px/1.35 var(--font)}
+  #demandes :global(.fin){display:flex;flex-wrap:wrap;gap:8px}
+  #agendas{list-style:none;margin:0;padding:0;width:100%}
+  #agendas :global(li){display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 20px;padding:12px 0;border-top:2px dashed rgba(0,0,0,.38)}
+  #notes :global(li){margin:4px 0}
+  .plat{padding:0;width:100%;max-width:860px}
+  .plat .case{display:flex;align-items:center;gap:10px;grid-column:1/-1;font-weight:400}
+  .plat .case input{width:22px;min-height:22px;height:22px;accent-color:#000}
+  details{grid-column:1/-1}summary{cursor:pointer;min-height:32px}ol{margin:8px 0 0;padding-left:22px}
+  .duree{grid-template-columns:auto auto;align-items:center;gap:12px}
+</style>
+
+<script>
+  import { calendrier, demander, enClair, type Etat } from '../../scripts/calendrier';
+  type Demande = { id: string; cree: number; etat: 'attente' | 'acceptee' | 'refusee'; dates: string[]; nom: string; structure: string; email: string; tel: string; message: string };
+  type Vue = { publie: boolean; duree: number; etats: Record<string, Etat>; jours: Record<string, { etat: string; note: string }>; demandes: Demande[]; agendas: { id: string; nom: string; libres: boolean; lu: number; erreur: string; pris: number }[]; avis?: string };
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  let vue: Vue | null = null, cal: ReturnType<typeof calendrier> | null = null;
+
+  const dire = (texte: string, erreur = false) => { const a = $('avis'); a.textContent = texte; a.classList.toggle('erreur', erreur); a.hidden = !texte; if (texte) a.scrollIntoView({ block: 'nearest' }); };
+  const el = (nom: string, texte = '', classe = '') => { const e = document.createElement(nom); if (texte) e.textContent = texte; if (classe) e.className = classe; return e; };
+  const bouton = (texte: string, faire: () => void, clair = false) => { const b = el('button', texte, 'ag-bouton' + (clair ? ' clair' : '')) as HTMLButtonElement; b.type = 'button'; b.addEventListener('click', faire); return b; };
+
+  async function agir(corps: Record<string, unknown>) {
+    dire('');
+    try { const v = await demander<Vue>(corps); montrer(v); if (v.avis) dire(v.avis); return true; }
+    catch (x) { if ((x as { code?: number }).code === 401) dehors(); else dire((x as Error).message, true); return false; }
+  }
+  const dehors = () => { $('entree').hidden = false; $('dedans').hidden = true; $('sortir').hidden = true; };
+
+  function montrer(v: Vue) {
+    vue = v; $('entree').hidden = true; $('dedans').hidden = false; $('sortir').hidden = false;
+    $('etat-public').textContent = v.publie ? 'Ta page publique montre tes jours libres, en option et pris.' : 'Ta page publique ne montre pas encore tes jours : elle permet seulement de demander des dates.';
+    $('publier').textContent = v.publie ? 'Ne plus montrer mes jours' : 'Montrer mes jours libres'; $('publier').classList.toggle('clair', v.publie);
+
+    $('demandes').replaceChildren(...(v.demandes.length ? v.demandes.map((d) => {
+      const a = el('article', '', d.etat === 'attente' ? '' : 'vue');
+      a.append(el('h3', enClair(d.dates)), el('p', d.nom + (d.structure ? `, ${d.structure}` : '')));
+      const c = el('p'), m = el('a', d.email) as HTMLAnchorElement; m.href = `mailto:${d.email}`; c.append(m);
+      if (d.tel) { const t = el('a', d.tel) as HTMLAnchorElement; t.href = `tel:${d.tel.replace(/[^\d+]/g, '')}`; c.append(' ', t); }
+      a.append(c); if (d.message) a.append(el('p', d.message, 'mot'));
+      if (d.etat === 'attente') {
+        const mot = el('textarea') as HTMLTextAreaElement; mot.rows = 2; mot.placeholder = 'Un mot à ajouter à la réponse (facultatif)'; mot.setAttribute('aria-label', 'Un mot à ajouter');
+        const f = el('div', '', 'fin'); f.append(bouton('Accepter', () => agir({ action: 'repondre', id: d.id, reponse: 'accepter', message: mot.value })), bouton('Refuser', () => agir({ action: 'repondre', id: d.id, reponse: 'refuser', message: mot.value }), true));
+        a.append(mot, el('p', 'Ta réponse part tout de suite par email.', 'petit'), f);
+      } else a.append(el('p', d.etat === 'acceptee' ? 'Acceptée' : 'Refusée'));
+      return a;
+    }) : [el('p', 'Aucune demande pour l’instant.')]));
+
+    const parNote = new Map<string, string[]>(); Object.entries(v.jours).forEach(([j, x]) => { if (x.note) parNote.set(x.note, [...(parNote.get(x.note) ?? []), j]); });
+    const l = el('ul'); parNote.forEach((jours, note) => l.append(el('li', `${note} : ${enClair(jours)}`))); $('notes').replaceChildren(...(parNote.size ? [l] : []));
+
+    $('agendas').replaceChildren(...v.agendas.map((a) => {
+      const li = el('li'); li.append(el('span', `${a.nom} : ${a.erreur || `${a.pris} jour${a.pris > 1 ? 's' : ''} pris`}`), bouton('Retirer', () => agir({ action: 'delier', id: a.id }), true)); return li;
+    }));
+    $<HTMLSelectElement>('duree').value = String(v.duree);
+
+    cal ??= calendrier($('mois'), {
+      mois: () => (innerWidth > 1000 ? 3 : innerWidth > 640 ? 2 : 1),
+      regler: (b, jour) => { const e = vue?.etats[jour], x = vue?.jours[jour]; if (e) b.classList.add(e); b.style.cursor = 'pointer'; if (x?.note) b.title = x.note; b.setAttribute('aria-label', `${b.dataset.nom} : ${e ?? 'libre'}${x?.note ? `, ${x.note}` : ''}`); },
+      choix: (jours) => { $('barre').hidden = !jours.size; $('resume').textContent = jours.size > 6 ? `${jours.size} jours` : enClair([...jours]); },
+    });
+    cal.dessiner();
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('[data-etat]').forEach((b) => b.addEventListener('click', async () => {
+    if (!cal) return; const etat = b.dataset.etat!, dates = [...cal.choisis];
+    const note = etat === 'pris' || etat === 'option' ? prompt('Une note pour toi seul (facultatif) :', '') : '';
+    if (note === null) return;
+    if (await agir({ action: 'jours', dates, etat, note })) cal.vider();
+  }));
+  const bouger = (pas: number) => { const r = cal!.aller(pas); $<HTMLButtonElement>('avant').disabled = r.debut; $<HTMLButtonElement>('apres').disabled = r.fin; };
+  $('avant').addEventListener('click', () => bouger(-1)); $('apres').addEventListener('click', () => bouger(1));
+  $('publier').addEventListener('click', () => agir({ action: 'publier', oui: !vue?.publie }));
+  $('duree').addEventListener('change', (e) => agir({ action: 'duree', heures: Number((e.target as HTMLSelectElement).value) }));
+  $('sortir').addEventListener('click', async () => { await demander({ action: 'fermer' }).catch(() => {}); dehors(); });
+  $('lien').addEventListener('click', async (e) => {
+    const b = e.currentTarget as HTMLButtonElement; b.disabled = true;
+    try { await demander({ action: 'lien' }); dire('Le lien est parti. Regarde aussi dans les indésirables.'); } catch (x) { dire((x as Error).message, true); }
+    b.disabled = false;
+  });
+  $<HTMLFormElement>('relier').addEventListener('submit', async (e) => {
+    e.preventDefault(); const f = e.currentTarget as HTMLFormElement, d = new FormData(f);
+    if (await agir({ action: 'relier', nom: d.get('nom'), url: d.get('url'), libres: d.has('libres') })) f.reset();
+  });
+
+  (async () => {
+    const cle = new URLSearchParams(location.hash.slice(1)).get('cle');
+    if (cle) {
+      history.replaceState(null, '', location.pathname); // la clé ne reste ni dans l'adresse ni dans l'historique
+      try { await demander({ action: 'ouvrir', cle }); } catch (x) { dehors(); dire((x as Error).message, true); return; }
+    }
+    agir({ action: 'etat' });
+  })();
+</script>

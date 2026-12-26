@@ -1,0 +1,107 @@
+---
+import Base from '../../layouts/Base.astro';
+import '../../styles/agenda.css';
+---
+
+<Base titre="Mes disponibilités" description="Les jours libres de Tom Bigot, télépilote de drone, technicien du spectacle et développeur à Tours. Choisissez vos dates et envoyez une demande.">
+  <div class="ag">
+    <a class="ag-retour" href="/">Tom Bigot</a>
+    <header class="ag-tete">
+      <div>
+        <h1>Mes disponibilités</h1>
+        <p id="phrase">Choisissez les jours qui vous intéressent et envoyez-moi une demande.</p>
+      </div>
+      <div class="ag-nav"><button type="button" class="ag-rond" id="avant" aria-label="Mois précédents" disabled>←</button><button type="button" class="ag-rond" id="apres" aria-label="Mois suivants">→</button></div>
+    </header>
+    <p class="ag-avis erreur" id="panne" role="alert" hidden>Le calendrier ne répond pas. Écrivez-moi vos dates à <a href="mailto:contact@tom-bigot.fr">contact@tom-bigot.fr</a>.</p>
+    <div class="ag-mois" id="mois" aria-busy="true"></div>
+    <p class="ag-legende" id="legende" style="margin-top:22px" hidden><span><i class="libre"></i>Libre</span><span><i class="option"></i>En option</span><span><i class="pris"></i>Pris</span></p>
+    <div class="ag-barre" id="barre" hidden>
+      <span id="resume" aria-live="polite"></span>
+      <div><button type="button" class="ag-bouton clair" id="vider">Effacer</button><button type="button" class="ag-bouton" id="ouvrir">Demander ces dates</button></div>
+    </div>
+  </div>
+
+  <dialog class="ag-dialogue" id="fiche" aria-labelledby="fiche-titre">
+    <form class="ag-form" id="formulaire" novalidate>
+      <h2 id="fiche-titre">Votre demande</h2>
+      <p id="fiche-dates"></p>
+      <label>Votre nom<input name="nom" autocomplete="name" maxlength="80" required /></label>
+      <label>Société ou structure<input name="structure" autocomplete="organization" maxlength="120" /></label>
+      <label>Email<input name="email" type="email" autocomplete="email" maxlength="160" required /></label>
+      <label>Téléphone<input name="tel" type="tel" autocomplete="tel" maxlength="30" /></label>
+      <label class="large">La mission<textarea name="message" rows="4" maxlength="2000" placeholder="Poste, lieu, horaires, tarif"></textarea></label>
+      <label class="ag-piege" aria-hidden="true">Site<input name="site" tabindex="-1" autocomplete="off" /></label>
+      <p class="ag-avis erreur" id="fiche-erreur" role="alert" hidden></p>
+      <div class="fin"><button class="ag-bouton" id="envoyer">Envoyer la demande</button><button type="button" class="ag-bouton clair" data-fermer>Annuler</button></div>
+      <small>Ces informations servent seulement à vous répondre. Elles sont effacées six mois après la dernière date.</small>
+    </form>
+    <div class="ag-form" id="merci" hidden>
+      <h2>Demande envoyée</h2>
+      <p id="merci-texte"></p>
+      <div class="fin"><button type="button" class="ag-bouton" data-fermer>Fermer</button></div>
+    </div>
+  </dialog>
+</Base>
+
+<script>
+  import { calendrier, demander, enClair, type Etat } from '../../scripts/calendrier';
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  let etats: Record<string, Etat> = {}, publie = false, ouvertA = 0;
+  const fiche = $<HTMLDialogElement>('fiche'), formulaire = $<HTMLFormElement>('formulaire');
+
+  const cal = calendrier($('mois'), {
+    mois: () => (innerWidth > 1000 ? 3 : innerWidth > 640 ? 2 : 1),
+    regler: (b, jour) => {
+      const e = etats[jour];
+      if (e) b.classList.add(e);
+      if (e === 'pris') b.disabled = true;
+      if (publie) b.setAttribute('aria-label', `${b.dataset.nom} : ${e === 'pris' ? 'pris' : e === 'option' ? 'en option' : 'libre'}`);
+    },
+    choix: (jours) => {
+      const n = jours.size;
+      $('barre').hidden = !n;
+      if (n) $('resume').innerHTML = `<b>${n} jour${n > 1 ? 's' : ''}</b> : ${n > 10 ? `du ${enClair([[...jours].sort()[0]])} au ${enClair([[...jours].sort().at(-1)!])}` : enClair([...jours])}`;
+    },
+  });
+
+  async function charger() {
+    try {
+      const r = await demander<{ publie: boolean; jours: Record<string, Etat> }>();
+      publie = r.publie; etats = r.jours;
+      cal.retirer([...cal.choisis].filter((j) => etats[j] === 'pris'));
+      $('legende').hidden = !publie;
+      if (!publie) $('phrase').textContent = 'Choisissez les jours qui vous intéressent, je vous réponds si je suis libre.';
+      cal.dessiner();
+    } catch { $('panne').hidden = false; $('mois').hidden = true; $<HTMLElement>('phrase').hidden = true; }
+    $('mois').setAttribute('aria-busy', 'false');
+  }
+  charger();
+
+  const bouger = (pas: number) => { const r = cal.aller(pas); $<HTMLButtonElement>('avant').disabled = r.debut; $<HTMLButtonElement>('apres').disabled = r.fin; };
+  $('avant').addEventListener('click', () => bouger(-1));
+  $('apres').addEventListener('click', () => bouger(1));
+  $('vider').addEventListener('click', () => cal.vider());
+  $('ouvrir').addEventListener('click', () => {
+    formulaire.hidden = false; $('merci').hidden = true; $('fiche-erreur').hidden = true;
+    $('fiche-dates').textContent = enClair([...cal.choisis]);
+    ouvertA = Date.now(); fiche.showModal();
+  });
+  fiche.addEventListener('click', (e) => { if (e.target === fiche || (e.target as HTMLElement).closest('[data-fermer]')) fiche.close(); });
+
+  formulaire.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const f = Object.fromEntries(new FormData(formulaire)) as Record<string, string>, erreur = $('fiche-erreur'), bouton = $<HTMLButtonElement>('envoyer');
+    erreur.hidden = true; bouton.disabled = true;
+    try {
+      const r = await demander<{ dates?: string }>({ action: 'demande', ...f, dates: [...cal.choisis], duree: Date.now() - ouvertA });
+      formulaire.hidden = true; $('merci').hidden = false;
+      $('merci-texte').textContent = `J’ai bien reçu votre demande pour : ${r.dates ?? enClair([...cal.choisis])}. Je vous réponds à ${f.email}.`;
+      formulaire.reset(); cal.vider(); charger();
+    } catch (x) {
+      erreur.textContent = (x as Error).message; erreur.hidden = false;
+      if ((x as { code?: number }).code === 409) charger();
+    }
+    bouton.disabled = false;
+  });
+</script>

@@ -1,0 +1,55 @@
+/* Agenda de tom-bigot.fr, page publique et page de gestion : noir et blanc, pointillé pour ce qui se choisit, noir plein pour ce qui est choisi. */
+.ag{width:100%;max-width:1400px;margin:0 auto;padding:clamp(18px,3.4vh,44px) clamp(16px,3.2vw,44px) 130px;color:#000;font-size:18px;line-height:1.5}
+.ag p{margin:0;letter-spacing:0;text-wrap:pretty}
+.ag h1,.ag h2,.ag h3{margin:0;letter-spacing:-.01em;text-transform:none}
+.ag [hidden]{display:none!important}
+.ag :focus-visible,.ag-dialogue :focus-visible{outline:3px solid #000;outline-offset:3px}
+.ag-retour{display:inline-flex;align-items:center;min-height:44px;font-size:16px;text-decoration:underline;text-decoration-style:dashed;text-decoration-thickness:2px;text-underline-offset:6px}
+.ag-tete{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:14px 40px;margin:6px 0 clamp(16px,3vh,34px)}
+.ag-tete h1{font-size:clamp(34px,4.8vw,66px);line-height:1.02}
+.ag-tete h1+p{max-width:38em;margin-top:10px}
+.ag-legende{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:16px}
+.ag-legende span{display:inline-flex;align-items:center;gap:9px}
+.ag-legende i{width:22px;height:22px;border-radius:6px}
+.ag-nav{display:flex;gap:8px}
+.ag-rond{display:grid;place-items:center;width:46px;height:46px;padding:0;border:2px dashed rgba(0,0,0,.45);border-radius:15px;background:#fff;font:700 20px/1 var(--font);cursor:pointer}
+.ag-rond:hover:not(:disabled){border-style:solid;border-color:#000}.ag-rond:disabled{opacity:.3;cursor:default}
+.ag-mois{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,52px);user-select:none}
+.mois h2{font-size:22px;text-transform:capitalize}.mois h2 span{font-weight:400}
+.semaine,.jours{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.semaine{margin:10px 0 6px;font-size:14px;text-align:center;color:rgba(0,0,0,.62)}
+.jours button{position:relative;aspect-ratio:1;min-width:0;max-height:58px;width:100%;padding:0;border:2px dashed rgba(0,0,0,.38);border-radius:10px;background:#fff;color:#000;font:700 17px/1 var(--font);font-variant-numeric:tabular-nums;cursor:pointer;transition:background-color .12s,color .12s}
+.jours button:hover:not(:disabled){border-style:solid;border-color:#000}
+.jours .auj{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.jours .passe{border-color:transparent;color:rgba(0,0,0,.34);font-weight:400;cursor:default}
+.jours .pris,.ag-legende .pris{border:2px solid #dcdcdc;background:#dcdcdc;color:rgba(0,0,0,.6);font-weight:400;cursor:not-allowed}
+.jours .option,.ag-legende .option{border:2px dashed rgba(0,0,0,.45);background:repeating-linear-gradient(135deg,#fff 0 5px,#dcdcdc 5px 7px)}
+.ag-legende .libre{border:2px dashed rgba(0,0,0,.45);background:#fff}
+.jours button[aria-pressed=true]{border:2px solid #000;background:#000;color:#fff}
+.ag-barre{position:sticky;z-index:5;bottom:16px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;margin-top:26px;padding:14px 16px 14px 22px;border-radius:15px;background:#000;color:#fff;font-size:18px}
+.ag-barre b{font-variant-numeric:tabular-nums}
+.ag-barre div{display:flex;flex-wrap:wrap;gap:8px}
+.ag-bouton{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:8px 22px;border:2px solid #000;border-radius:15px;background:#000;color:#fff;font:700 17px/1.2 var(--font);text-align:center;cursor:pointer}
+.ag-bouton:hover{background:#fff;color:#000}
+.ag-bouton.clair{border:2px dashed rgba(0,0,0,.45);background:#fff;color:#000}.ag-bouton.clair:hover{border:2px solid #000}
+.ag-bouton:disabled{opacity:.5;cursor:default}
+.ag-barre .ag-bouton{border-color:#fff;background:#fff;color:#000}.ag-barre .ag-bouton:hover{background:#000;color:#fff}
+.ag-barre .ag-bouton.clair{border:2px dashed rgba(255,255,255,.6);background:none;color:#fff}.ag-barre .ag-bouton.clair:hover{border:2px solid #fff}
+.ag-avis{padding:16px 20px;border:2px solid #000;border-radius:12px}
+.ag-avis.erreur{border-color:#a8201a;color:#a8201a;font-weight:700}
+.ag-dialogue{width:min(620px,calc(100vw - 24px));max-height:calc(100dvh - 24px);padding:0;border:0;border-radius:18px;background:#fff;color:#000;font-size:17px;overflow:auto}
+.ag-dialogue::backdrop{background:rgba(0,0,0,.55)}
+.ag-form{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;padding:clamp(20px,4vw,34px)}
+.ag-form>:not(label){grid-column:1/-1}
+.ag-form h2{font-size:28px;letter-spacing:-.01em;text-transform:none;margin:0}
+.ag-form p{margin:0;letter-spacing:0;line-height:1.45}
+.ag-form label,.ag-champ{display:grid;gap:5px;font-weight:700}
+.ag-form label.large{grid-column:1/-1}
+.ag-form :is(input,textarea),.ag-champ :is(input,select,textarea){width:100%;min-height:46px;padding:10px 14px;border:1px solid #767676;border-radius:8px;background:#fff;color:#000;font:400 17px/1.35 var(--font)}
+.ag-form small{font-size:15px;color:rgba(0,0,0,.66)}
+.ag-form .fin{display:flex;flex-wrap:wrap;gap:10px}
+.ag-piege{position:absolute!important;left:-9999px}
+@media (max-width:1000px){.ag-mois{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:640px){.ag-mois{grid-template-columns:minmax(0,1fr)}.ag-form{grid-template-columns:1fr}.jours button{max-height:none}.ag-barre{bottom:8px}.ag-barre div,.ag-barre .ag-bouton{flex:1}}
+@media (prefers-reduced-motion:reduce){.jours button{transition:none}}
+@media (max-height:700px) and (min-width:1001px){.jours button{max-height:42px}.ag{padding-top:14px}.ag-tete{margin-top:0}.ag-tete h1{font-size:46px}}
