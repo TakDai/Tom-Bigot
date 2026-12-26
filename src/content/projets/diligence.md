@@ -6,6 +6,7 @@ statut: "en cours"
 annee: 2026
 domaines: ["Audio temps réel", "Console de mixage", "ASIO / VST3", "C++ / JUCE", "Streaming OBS"]
 github: "https://github.com/TakDai/Diligence"
+lien: "https://diligence.seeworld.fr"
 ordre: 75
 ---
 

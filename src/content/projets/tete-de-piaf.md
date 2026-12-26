@@ -1,15 +1,15 @@
 ---
 titre: "Tête de Piaf"
-resume: "Entreprise de production vidéo spécialisée dans la captation aérienne cinématographique, le pilotage de drone FPV haute vitesse et les plans-séquences immersifs en intérieur."
+resume: "Mon entreprise de prestations de drone FPV, basée à Tours : visites de lieux en un seul plan, suivis de sportifs et de véhicules, vues aériennes et captations d'événements."
 nature: "création"
 statut: "en cours"
 annee: 2026
-domaines: ["Production Vidéo", "Captation Aérienne", "Drone FPV", "Cinewhoop", "Gyroflow", "Audiovisuel"]
-github: "https://github.com/TakDai/tete-de-piaf"
+domaines: ["Drone FPV", "Prestations", "Visite de lieux", "Suivi sportif", "Vue aérienne", "Événementiel"]
+lien: "https://tete-de-piaf.seeworld.fr"
 ordre: 90
 ---
 
-**Tête de Piaf** est une **entreprise de production vidéo** spécialisée dans la **captation aérienne cinématique** et le **pilotage de drones FPV (First Person View)**. Née d'une exigence conjointe pour la précision technique et le langage cinématographique, l'activité réinvente la prise de vue aérienne : là où les drones stabilisés traditionnels se limitent à des plans d'ensemble statiques, Tête de Piaf insère la caméra au cœur du mouvement, avec une liberté tridimensionnelle totale et un dynamisme immersif sans équivalent.
+**Tête de Piaf** est mon **entreprise de prestations de drone FPV (First Person View)**, basée à Tours. Née d'une exigence conjointe pour la précision technique et le langage cinématographique, l'activité réinvente la prise de vue aérienne : là où les drones stabilisés traditionnels se limitent à des plans d'ensemble statiques, Tête de Piaf insère la caméra au cœur du mouvement, avec une liberté tridimensionnelle totale et un dynamisme immersif sans équivalent.
 
 ---
 

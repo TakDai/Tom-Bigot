@@ -1,15 +1,15 @@
 ---
 titre: "Komeon"
-resume: "Application de discussion instantanée et messagerie vocale pensée par un régisseur : pistes audio individuelles égalisables, communication d'équipe temps réel et plateforme auto-hébergeable."
+resume: "Un chez-soi pour chaque communauté : discussions, événements, sondages, rôles et salons vocaux où chaque voix garde son propre réglage, dans le navigateur ou sur ordinateur."
 nature: "création"
 statut: "en cours"
 annee: 2026
-domaines: ["Discussion Instantanée", "Messagerie Vocale & SFU", "Intercom Régie", "FastAPI / WebSockets", "LiveKit / WebRTC", "C# Avalonia"]
+domaines: ["Communautés", "Discussion", "Salons vocaux", "Événements & Sondages", "FastAPI / WebSockets", "LiveKit / WebRTC", "C# Avalonia"]
 lien: "https://komeon.fr"
 ordre: 70
 ---
 
-**Komeon** ([komeon.fr](https://komeon.fr)) est une **application de discussion instantanée et de messagerie vocale** pensée et conçue selon la **vision d'un régisseur**. Développée pour répondre aux impératifs opérationnels des équipes techniques, collectifs et environnements de production (spectacle vivant, audiovisuel, régie événementielle et ateliers), elle allie la réactivité d'un chat temps réel moderne à un moteur vocal professionnel traitant chaque membre comme une piste audio dédiée.
+**Komeon** ([komeon.fr](https://komeon.fr)) est une **application de discussion pour les communautés** : chacune a son nom, sa couleur, ses salons et ses événements. Elle est pensée avec la **vision d'un régisseur**. Développée pour répondre aux impératifs opérationnels des équipes techniques, collectifs et environnements de production (spectacle vivant, audiovisuel, régie événementielle et ateliers), elle allie la réactivité d'un chat temps réel moderne à un moteur vocal professionnel traitant chaque membre comme une piste audio dédiée.
 
 ---
 

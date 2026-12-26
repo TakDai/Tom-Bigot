@@ -29,19 +29,19 @@ const projects = [
     titre: 'MULTI-MOTORS',
     domaine: 'Catalogue & Comparateur Moteurs FPV',
     date: "Aujourd'hui · En ligne",
-    desc: "Catalogue mondial et comparateur de référence des moteurs brushless pour drones FPV (+13 700 références). Permet d'analyser l'intégralité du marché avec filtres multi-critères (stator, KV, LiPo, poids), courbes de poussée dynamométrique et relevé quotidien des prix dans 20+ boutiques spécialisées.",
+    desc: "Catalogue mondial et comparateur de référence des moteurs brushless pour drones FPV (plus de 13 800 références). Permet d'analyser l'intégralité du marché avec filtres multi-critères (stator, KV, LiPo, poids), courbes de poussée dynamométrique et relevé quotidien des prix dans 20+ boutiques spécialisées.",
     logo: '/assets/logos/multi-motors.svg?v=2',
     video: '/assets/videos/multi-motors.webm',
     lien: '/projets/multi-motors',
     site: 'https://multi-motors.fr',
     color: '#ededed', // Drone, en noir et blanc
     accent: '#000000',
-    tech: ['Python / Scraping', 'GitHub Actions CI/CD', '+13 700 Moteurs', 'Bancs Dynamométriques'],
+    tech: ['Python / Scraping', 'GitHub Actions CI/CD', '13 800+ Moteurs', 'Bancs Dynamométriques'],
   },
   {
     num: '02',
     id: 'fix-my-drone',
-    titre: 'FIX-MY-DRONE',
+    titre: 'FIXMYDRONE',
     domaine: 'Base de Connaissances & Réparation FPV',
     date: "Aujourd'hui · En ligne",
     desc: "Plateforme technique et base de connaissances du matériel FPV. Répertoire complet des composants (FC, ESC, VTX, RX), fiches techniques/datasheets, schémas de câblage, guides de résolution de pannes et tutoriels de modifications (mods).",
@@ -78,6 +78,7 @@ const projects = [
     logo: '/assets/logos/superviseur.svg?v=2',
     video: '/assets/videos/superviseur.webm',
     lien: '/projets/superviseur',
+    site: 'https://superviseur.seeworld.fr',
     color: '#c0f0fd', // Développement
     accent: '#077185',
     tech: ['C# .NET 8 / Avalonia', 'Topologie Maître & Secours', 'Télémétrie Mémoire & CPU', 'SSH.NET & AES-256-GCM'],
@@ -92,7 +93,7 @@ const projects = [
     logo: '/assets/logos/127il.svg?v=6',
     video: '/assets/videos/127il.webm',
     lien: '/projets/127il',
-    site: 'https://live.tom-bigot.fr',
+    site: 'https://127il.seeworld.fr',
     github: 'https://github.com/TakDai/127il',
     color: '#fedce1', // Régie et direct
     accent: '#a5435a',
@@ -101,7 +102,7 @@ const projects = [
   {
     num: '06',
     id: 'pensee-nocturne',
-    titre: 'PENSÉE NOCTURNE',
+    titre: 'PENSÉES NOCTURNES',
     domaine: 'Journal Intime & Carnet de Bord Sécurisé',
     date: "Aujourd'hui · En ligne",
     desc: "Journal intime et carnet de bord en ligne pensé comme un sanctuaire numérique confidentiel : écriture entièrement sécurisée, salage cryptographique (Web Crypto API / SHA-256), interface nocturne immersive et timeline vivante.",
@@ -117,9 +118,9 @@ const projects = [
     num: '07',
     id: 'komeon',
     titre: 'KOMEON',
-    domaine: 'Discussion Instantanée, Vocal & Intercom Régie',
+    domaine: 'Discussion, Vocal & Événements pour Communautés',
     date: "Aujourd'hui · En ligne",
-    desc: "Application de discussion instantanée et de messagerie vocale pensée par un régisseur : salons textuels temps réel, moteur vocal SFU (LiveKit / Opus) avec piste audio isolée et égalisable par membre, et architecture auto-hébergeable.",
+    desc: "Un chez-soi pour chaque communauté : on lui donne un nom, une couleur et des salons, puis on invite les siens. Discussions, événements, sondages, rôles et salons vocaux où chaque voix garde son propre réglage de volume, dans le navigateur ou sur ordinateur.",
     logo: '/assets/logos/komeon.png?v=2',
     video: '/assets/videos/komeon.webm',
     lien: '/projets/komeon',
@@ -138,6 +139,7 @@ const projects = [
     logo: '/assets/logos/inskin.svg?v=2',
     video: '/assets/videos/inskin-v2.webm',
     lien: '/projets/inskin',
+    site: 'https://inskin.seeworld.fr',
     github: 'https://github.com/TakDai/Inskin',
     color: '#c9f2da', // Corps et santé
     accent: '#04764c',
@@ -147,16 +149,16 @@ const projects = [
     num: '09',
     id: 'tete-de-piaf',
     titre: 'TÊTE DE PIAF',
-    domaine: 'Production Vidéo · Captation Aérienne & Drone FPV',
+    domaine: 'Prestations de Drone FPV · Tours & toute la France',
     date: "Aujourd'hui · En activité",
-    desc: "Entreprise de production vidéo spécialisée dans la captation aérienne cinématographique et le pilotage de drone FPV. Prises de vue immersives haute vitesse, cinewhoop d'intérieur, plans-séquences complexes et étalonnage de précision.",
+    desc: "Mon entreprise de prestations de drone FPV, basée à Tours : visites de lieux en un seul plan, suivis de sportifs et de véhicules, vues aériennes et captations d'événements.",
     logo: '/assets/logos/tdp.png?v=2',
     video: '/assets/videos/tete-de-piaf.webm',
     lien: '/projets/tete-de-piaf',
-    github: 'https://github.com/TakDai/tete-de-piaf',
+    site: 'https://tete-de-piaf.seeworld.fr',
     color: '#ffe2c0', // Drone
     accent: '#8e5b01',
-    tech: ['Production Vidéo', 'Captation Aérienne', 'Drone FPV', 'Cinewhoop', 'Gyroflow 4K'],
+    tech: ['Drone FPV', 'Visite en un seul plan', 'Suivi sportif & véhicule', 'Cinewhoop', 'Vue aérienne'],
   },
   {
     num: '10',
@@ -172,6 +174,68 @@ const projects = [
     color: '#ffebb6', // Communauté
     accent: '#816501',
     tech: ['Communauté Tours & 37', 'Rencontres IRL & Sorties', 'Serveur Discord', 'lestourangeaux.fr'],
+  },
+  {
+    num: '11',
+    id: 'cursorhunter',
+    titre: 'CURSORHUNTER',
+    domaine: 'Jeu Multijoueur en Ligne',
+    date: "Aujourd'hui · En ligne",
+    desc: "Jeu multijoueur gratuit, sans installation : chaque joueur chasse le curseur des autres. Chaque prise fait grossir, et plus on est gros, plus on est visé. Salons publics ou privés, sur ordinateur et sur mobile.",
+    logo: '/assets/logos/cursorhunter.svg?v=2',
+    video: '/assets/videos/cursorhunter.webm',
+    lien: '/projets/cursorhunter',
+    site: 'https://cursorhunter.tom-bigot.fr',
+    color: '#e6e2fe', // Jeu et création
+    accent: '#6a57ab',
+    tech: ['Node.js', 'Socket.IO', 'Canvas HTML5', 'Temps réel'],
+  },
+  {
+    num: '12',
+    id: 'diligence',
+    titre: 'DILIGENCE',
+    domaine: 'Console de Mixage Gratuite pour Windows',
+    date: "Aujourd'hui · En cours",
+    desc: "Console de mixage et de routage audio pour Windows. On règle son micro, son jeu, Discord et sa musique, et on choisit où chaque son sort : le casque, le stream ou l'enregistrement.",
+    logo: '/assets/logos/diligence.svg?v=2',
+    video: '/assets/videos/diligence.webm',
+    lien: '/projets/diligence',
+    site: 'https://diligence.seeworld.fr',
+    github: 'https://github.com/TakDai/Diligence',
+    color: '#ffdddc', // Régie et direct
+    accent: '#a74449',
+    tech: ['C++ / JUCE', 'ASIO', 'Effets VST3', 'Plugin OBS', 'AGPLv3'],
+  },
+  {
+    num: '13',
+    id: 'steamplus',
+    titre: 'STEAMPLUS',
+    domaine: 'Gestion de Bibliothèque Steam',
+    date: "Aujourd'hui · En cours",
+    desc: "Application gratuite pour Windows et Linux qui range une bibliothèque Steam, repère les jeux offerts, suit les prix de la liste de souhaits et tire au sort le jeu du soir.",
+    logo: '/assets/logos/steamplus.svg?v=2',
+    video: '/assets/videos/steamplus.webm',
+    lien: '/projets/steamplus',
+    site: 'https://steamplus.seeworld.fr',
+    github: 'https://github.com/TakDai/SteamPlus',
+    color: '#dee5fe', // Développement
+    accent: '#4e60b1',
+    tech: ['C++20', 'Dear ImGui', 'SQLite', 'Windows & Linux'],
+  },
+  {
+    num: '14',
+    id: 'radio-de-djo',
+    titre: "RADIO DE D'JO",
+    domaine: 'Webradio en Direct 24 h/24',
+    date: "Aujourd'hui · À l'antenne",
+    desc: "Webradio indépendante : de la musique et des émissions en direct, 24 h/24, une grille de programmes, des replays et le choix de l'auditeur, où chacun peut proposer un titre à la régie.",
+    logo: '/assets/logos/radio-de-djo.svg?v=1',
+    video: '/assets/videos/radio-de-djo.webm',
+    lien: '/projets/radio-de-djo',
+    site: 'https://radiodjo.fr',
+    color: '#fedfcd', // L'orange de la station
+    accent: '#9f4d06',
+    tech: ['Direct 24 h/24', 'Grille & Replays', "Choix de l'auditeur", 'Espace artistes'],
   },
 ];
 
@@ -237,7 +301,7 @@ const transitionVariants = [
       </div>
 
       <div class="hero-actions">
-        <a href="#projets" class="btn-hero-primary" aria-label="Explorer les 10 projets">
+        <a href="#projets" class="btn-hero-primary" aria-label={`Explorer les ${projects.length} projets`}>
           Voir les projets &darr;
         </a>
         <a href="#services" class="btn-hero-secondary">
@@ -326,7 +390,7 @@ const transitionVariants = [
         <div class="timeline-track-progress" id="timelineProgressBar"></div>
       </div>
 
-      <!-- Les 10 nœuds de projets cliquables avec logos authentiques -->
+      <!-- Les nœuds de projets cliquables avec logos authentiques -->
       <nav class="timeline-nodes-list">
         {projects.map((p, idx) => (
           <a
@@ -415,7 +479,7 @@ const transitionVariants = [
             <!-- Bandeau supérieur plein écran / Séparation d'en-tête -->
             <header class="section-top-bar">
               <div class="top-bar-left">
-                <span class="bar-step-tag">PROJET {p.num} / 10</span>
+                <span class="bar-step-tag">PROJET {p.num} / {projects.length}</span>
                 <span class="bar-separator">&bull;</span>
                 <span class="bar-domain">{p.domaine}</span>
               </div>
@@ -504,7 +568,7 @@ const transitionVariants = [
                   <div class="seam-progress-fill" style="width: 100%;"></div>
                 </div>
                 <div class="seam-info-row">
-                  <span class="seam-counter">{p.num} sur 10</span>
+                  <span class="seam-counter">{p.num} sur {projects.length}</span>
                   <div class="seam-actions-group">
                     <a href="#services" class="seam-next-link" aria-label="Découvrir mes services">
                       <span class="seam-label-full">MES SERVICES</span>
@@ -652,7 +716,7 @@ const transitionVariants = [
               <footer class="modal-bottom-bar">
                 <div class="modal-bottom-left">
                   <span class="modal-bottom-brand">TOM BIGOT &bull; PORTFOLIO</span>
-                  <span class="modal-bottom-proj">{p.num} / 10 &mdash; {p.titre}</span>
+                  <span class="modal-bottom-proj">{p.num} / {projects.length} &mdash; {p.titre}</span>
                 </div>
                 <div class="modal-bottom-right">
                   {p.site && (
@@ -1588,6 +1652,14 @@ const transitionVariants = [
     gap: 8px;
   }
 
+  /* Quatorze projets : la barre se resserre sur un écran de portable */
+  @media (max-height: 820px) {
+    .timeline-nodes-list { gap: 5px; }
+    .timeline-rail-wrap .node-bullet { width: 29px; height: 29px; }
+    .timeline-rail-wrap .node-logo-circle { width: 18px; height: 18px; }
+    .timeline-track-line { left: 23px; }
+  }
+
   /* Nœud individuel cliquable avec logo */
   .timeline-node-item {
     position: relative;
@@ -1642,7 +1714,7 @@ const transitionVariants = [
     position: absolute;
     bottom: -3px;
     right: -3px;
-    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-family: var(--font);
     font-size: 8px;
     font-weight: 900;
     background: #000000;
@@ -1728,7 +1800,7 @@ const transitionVariants = [
   }
 
   .node-flyout-num {
-    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-family: var(--font);
     font-size: 10px;
     font-weight: 900;
     background: #ffffff;
@@ -1742,7 +1814,7 @@ const transitionVariants = [
   }
 
   .node-flyout-title {
-    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-family: var(--font);
     font-size: 11px;
     font-weight: 900;
     color: #ffffff;
@@ -1847,7 +1919,7 @@ const transitionVariants = [
   }
 
   .mob-num {
-    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-family: var(--font);
     font-size: 9px;
     font-weight: 900;
     color: rgba(255, 255, 255, 0.85);
@@ -1956,7 +2028,7 @@ const transitionVariants = [
   }
 
   .watermark-number {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font);
     font-size: clamp(200px, 30vw, 400px);
     font-weight: 900;
     line-height: 0.75;
@@ -1985,7 +2057,7 @@ const transitionVariants = [
   }
 
   .bar-step-tag {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font);
     font-size: 13px;
     font-weight: 900;
     background: #000000;
@@ -2128,7 +2200,7 @@ const transitionVariants = [
   }
 
   .tech-pill {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font);
     font-size: 12px;
     font-weight: 800;
     background: rgba(255, 255, 255, 0.88);
@@ -2267,7 +2339,7 @@ const transitionVariants = [
   }
 
   .emblem-num {
-    font-family: ui-monospace, SFMono-Regular, monospace;
+    font-family: var(--font);
     font-size: 11px;
     font-weight: 900;
     letter-spacing: 0.12em;
@@ -2322,7 +2394,7 @@ const transitionVariants = [
   }
 
   .seam-counter {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font);
     font-size: 12px;
     font-weight: 900;
     letter-spacing: 0.08em;
@@ -2336,7 +2408,7 @@ const transitionVariants = [
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font);
     font-size: 12px;
     font-weight: 900;
     text-transform: uppercase;

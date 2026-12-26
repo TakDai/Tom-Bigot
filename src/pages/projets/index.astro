@@ -1,0 +1,38 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CarteProjet from '../../components/CarteProjet.astro';
+
+const projets = (await getCollection('projets', ({ data }) => !data.brouillon)).sort((a, b) => a.data.ordre - b.data.ordre);
+---
+
+<Base titre="Projets" description="Tous les projets de Tom Bigot : drones FPV, communautés, bots Discord, audio, jeux et webradio." sansNav={true}>
+  <div class="liste-projets">
+    <a href="/" class="nav-pill">&larr; Accueil</a>
+    <h1>Projets</h1>
+    <div class="grille-projets">
+      {projets.map((projet) => <CarteProjet projet={projet} />)}
+    </div>
+  </div>
+</Base>
+
+<style>
+  .liste-projets {
+    flex: 1;
+    width: 100%;
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: clamp(24px, 4vh, 48px) clamp(16px, 4vw, 32px) 64px;
+  }
+  .liste-projets h1 {
+    margin: 24px 0 28px;
+    font: 700 clamp(30px, 5vw, 48px)/1.1 var(--font);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .grille-projets {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
+    gap: 18px;
+  }
+</style>

@@ -1,5 +1,5 @@
 ---
-titre: "Fix-My-Drone"
+titre: "FixMyDrone"
 resume: "Base de connaissances technique du matériel FPV : fiches composants, datasheets, résolution de pannes et tutoriels de modifications."
 nature: "création"
 statut: "en cours"
@@ -9,7 +9,7 @@ lien: "https://fixmydrone.fr"
 ordre: 20
 ---
 
-**Fix-My-Drone** est un outil de référence et une base de connaissances technique en ligne dédiée à l'écosystème matériel du drone FPV (First Person View). Pensé comme une ressource exhaustive pour les pilotes, techniciens et constructeurs (makers), il centralise pour chaque composant du marché sa **datasheet officielle**, ses **procédures de dépannage pas-à-pas** et les **modifications matérielles (mods)** documentées par la communauté.
+**FixMyDrone** est un outil de référence et une base de connaissances technique en ligne dédiée à l'écosystème matériel du drone FPV (First Person View). Pensé comme une ressource exhaustive pour les pilotes, techniciens et constructeurs (makers), il centralise pour chaque composant du marché sa **datasheet officielle**, ses **procédures de dépannage pas-à-pas** et les **modifications matérielles (mods)** documentées par la communauté.
 
 ---
 
@@ -21,7 +21,7 @@ Monter ou réparer un drone FPV confronte systématiquement à un écosystème f
 * Pannes électroniques récurrentes (régulateurs 5V/9V grillés, gyroscopes non reconnus) dont la solution est enfouie dans d'anciens fils de discussion sur des forums ou des serveurs Discord.
 * Absence de documentation claire sur les modifications fiables (pontage de BEC externe, blindage électromagnétique, ajout de condensateurs Low ESR).
 
-Fix-My-Drone remédie à ce manque en structurant l'ensemble du savoir technique dans une interface claire, indexée et directement actionnable à l'établi.
+FixMyDrone remédie à ce manque en structurant l'ensemble du savoir technique dans une interface claire, indexée et directement actionnable à l'établi.
 
 ---
 

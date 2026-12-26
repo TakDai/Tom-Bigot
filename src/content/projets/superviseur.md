@@ -5,6 +5,7 @@ nature: "création"
 statut: "en cours"
 annee: 2026
 domaines: ["Gestionnaire de Serveurs", "C# .NET 8", "Avalonia UI", "Topologie & Secours", "DevOps", "Sécurité Chiffrée"]
+lien: "https://superviseur.seeworld.fr"
 ordre: 40
 ---
 

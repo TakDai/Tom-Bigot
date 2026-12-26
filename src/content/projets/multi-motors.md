@@ -1,6 +1,6 @@
 ---
 titre: "Multi-Motors"
-resume: "Catalogue mondial et comparateur de référence des moteurs brushless pour drones FPV (+13 700 références)."
+resume: "Catalogue mondial et comparateur de référence des moteurs brushless pour drones FPV (plus de 13 800 références)."
 nature: "création"
 statut: "en cours"
 annee: 2026
@@ -9,7 +9,7 @@ lien: https://multi-motors.fr
 ordre: 10
 ---
 
-**[Multi-Motors](https://multi-motors.fr)** est le catalogue de référence et l'outil comparatif indépendant des moteurs brushless pour drones et multirotors FPV. Avec plus de **13 700 références** analysées, il permet de visualiser, filtrer et comparer l'intégralité de l'offre mondiale sur une interface ultra-réactive.
+**[Multi-Motors](https://multi-motors.fr)** est le catalogue de référence et l'outil comparatif indépendant des moteurs brushless pour drones et multirotors FPV. Avec plus de **13 800 références** analysées, il permet de visualiser, filtrer et comparer l'intégralité de l'offre mondiale sur une interface ultra-réactive.
 
 ---
 

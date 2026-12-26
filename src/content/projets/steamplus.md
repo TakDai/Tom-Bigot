@@ -6,6 +6,7 @@ statut: "en cours"
 annee: 2026
 domaines: ["Application de bureau", "C++20", "Dear ImGui / ImPlot", "API Steam", "SQLite"]
 github: "https://github.com/TakDai/SteamPlus"
+lien: "https://steamplus.seeworld.fr"
 ordre: 95
 ---
 

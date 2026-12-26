@@ -1,5 +1,5 @@
 ---
-titre: "Pensée Nocturne"
+titre: "Pensées Nocturnes"
 resume: "Journal en ligne et carnet de bord intime entièrement sécurisé : sanctuaire numérique confidentiel pour consigner réflexions et pensées sous une interface nocturne immersive."
 nature: "création"
 statut: "en cours"
@@ -9,7 +9,7 @@ lien: "https://pensées-nocturnes.fr"
 ordre: 60
 ---
 
-**Pensée Nocturne** ([pensées-nocturnes.fr](https://pensées-nocturnes.fr)) est un **journal en ligne et carnet de bord intime entièrement sécurisé**, pensé comme un sanctuaire numérique confidentiel pour coucher par écrit ses réflexions, songes et murmures à l'abri du tumulte et des regards extérieurs.
+**Pensées Nocturnes** ([pensées-nocturnes.fr](https://pensées-nocturnes.fr)) est un **journal en ligne et carnet de bord intime entièrement sécurisé**, pensé comme un sanctuaire numérique confidentiel pour coucher par écrit ses réflexions, songes et murmures à l'abri du tumulte et des regards extérieurs.
 
 ---
 
@@ -24,7 +24,7 @@ ordre: 60
 
 ### Sécurité & Confidentialité Intégrale
 
-La sécurité n'est pas une option sur un journal intime : elle constitue la fondation architecturale de Pensée Nocturne.
+La sécurité n'est pas une option sur un journal intime : elle constitue la fondation architecturale de Pensées Nocturnes.
 
 #### 1. Chiffrement & Authentification renforcée
 * **Hachage avec sel cryptographique unique** : chaque compte bénéficie d'un salage aléatoire généré via la **Web Crypto API** native, couplé à un hachage SHA-256 pour neutraliser les attaques par tables arc-en-ciel et attaques par dictionnaire.
@@ -36,7 +36,7 @@ La sécurité n'est pas une option sur un journal intime : elle constitue la fon
 
 ### L'expérience d'écriture & Ambiance sensorielle
 
-Pensée Nocturne allie sécurité technique et poésie visuelle pour sublimer l'acte d'écrire :
+Pensées Nocturnes allie sécurité technique et poésie visuelle pour sublimer l'acte d'écrire :
 
 #### 1. Ligne temporelle vivante (Timeline Gaussienne)
 Les entrées ne sont pas empilées comme de simples listes de données : elles s'organisent sur une **courbe temporelle interactive SVG** régie par une fonction gaussienne qui réagit dynamiquement au défilement et à la position du regard, invitant à un voyage fluide dans ses souvenirs et ses réflexions passées.

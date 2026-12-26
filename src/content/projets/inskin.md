@@ -6,6 +6,7 @@ statut: "en cours"
 annee: 2026
 domaines: ["Android Kotlin", "NFC / RFID", "Biohacking & Implants", "Jetpack Compose", "Proxmark3", "Hardware"]
 github: "https://github.com/TakDai/Inskin"
+lien: "https://inskin.seeworld.fr"
 ordre: 80
 ---
 

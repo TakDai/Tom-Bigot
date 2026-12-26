@@ -20,6 +20,35 @@ export interface PostActualite {
 
 export const postsBase: PostActualite[] = [
   {
+    id: 'sites-seeworld-decembre',
+    titre: 'Six projets ont maintenant leur propre site',
+    description: "Diligence, SteamPlus, Inskin, Superviseur, Tête de Piaf et 127IL ont chacun leur adresse sur seeworld.fr, avec une démonstration à essayer dès le premier écran.",
+    date: new Date('2026-12-26T08:00:00Z'),
+    sourceType: 'projet',
+    sourceNom: 'seeworld.fr',
+    sourceIcon: '🌐',
+    sourceUrl: 'https://seeworld.fr',
+    badgeType: 'NOUVEAUX SITES',
+    tags: ['Diligence', 'SteamPlus', 'Inskin'],
+    logo: '/assets/logo-tb.svg',
+    lienSite: 'https://seeworld.fr',
+  },
+  {
+    id: 'komeon-accueil-decembre',
+    titre: 'Komeon : un accueil centré sur la création de sa communauté',
+    description: "On donne un nom, une couleur et des salons à sa communauté, puis on invite les siens. L'accueil montre cet espace qui prend vie.",
+    date: new Date('2026-12-25T20:00:00Z'),
+    sourceType: 'projet',
+    sourceNom: 'Komeon.fr',
+    sourceIcon: '🌐',
+    sourceUrl: 'https://komeon.fr',
+    badgeType: 'NOUVEL ACCUEIL',
+    tags: ['Communautés', 'Discussion', 'Vocal'],
+    logo: '/assets/logos/komeon.png?v=2',
+    projetId: 'komeon',
+    lienSite: 'https://komeon.fr',
+  },
+  {
     id: 'openbots-ui-flows-v2',
     titre: 'OpenBots : Refonte UI du panel, flows nodaux & affichage par onglets',
     description: "Déploiement en production : passage de la palette en 2 colonnes sur PC, mode onglets dynamique sur les modules denses et meilleure séparation visuelle des étapes de flows.",
@@ -122,7 +151,7 @@ export const postsBase: PostActualite[] = [
     tags: ['Twitch Live', 'Live Coding', 'Musique'],
     logo: '/assets/logos/127il.svg?v=6',
     projetId: '127il',
-    lienSite: 'https://live.tom-bigot.fr',
+    lienSite: 'https://127il.seeworld.fr',
     lienGitHub: 'https://github.com/TakDai/127il',
   },
   {
@@ -156,7 +185,7 @@ export const postsBase: PostActualite[] = [
   },
   {
     id: 'fix-my-drone-pinouts',
-    titre: 'Fix-My-Drone : Schémas pinouts FC/ESC & diagnostic matériel FPV',
+    titre: 'FixMyDrone : Schémas pinouts FC/ESC & diagnostic matériel FPV',
     description: "Fiches techniques interactives de câblage pour contrôleurs STM32 récents et guides de diagnostic de pannes électroniques.",
     date: new Date('2026-11-01T11:15:00Z'),
     sourceType: 'projet',
@@ -170,7 +199,7 @@ export const postsBase: PostActualite[] = [
   },
   {
     id: 'pensee-nocturne-crypto',
-    titre: 'Pensée Nocturne : Chiffrement client Web Crypto SHA-256 éphémère',
+    titre: 'Pensées Nocturnes : Chiffrement client Web Crypto SHA-256 éphémère',
     description: "Partage de notes éphémères chiffrées de bout en bout : zéro rétention serveur, salage cryptographique local dans le navigateur.",
     date: new Date('2026-10-28T22:00:00Z'),
     sourceType: 'projet',
