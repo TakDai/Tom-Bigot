@@ -5,7 +5,7 @@ nature: "création"
 statut: "en cours"
 annee: 2026
 domaines: ["Jeu multijoueur", "Temps réel", "Node.js / Socket.IO", "Canvas HTML5"]
-lien: "https://cursorhunter.tom-bigot.fr"
+lien: "https://cursorhunter.seeworld.fr"
 ordre: 85
 ---
 
