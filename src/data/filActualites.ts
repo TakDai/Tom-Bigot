@@ -238,7 +238,7 @@ export const postsBase: PostActualite[] = [
     sourceUrl: 'https://lestourangeaux.fr',
     badgeType: 'COMMUNAUTÉ LOCALE',
     tags: ['Touraine', 'Web', 'Annuaire'],
-    logo: '/assets/logos/lestourangeaux.svg?v=2',
+    logo: '/assets/logos/lestourangeaux.svg?v=3',
     projetId: 'lestourangeaux',
     lienSite: 'https://lestourangeaux.fr',
   }

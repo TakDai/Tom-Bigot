@@ -167,7 +167,7 @@ const projects = [
     domaine: 'Communauté Locale · Échanges & Sorties Réelles (Tours & 37)',
     date: 'Genèse 2025 · Réalisé',
     desc: "Communauté vivante permettant aux Tourangeaux et aux habitants des alentours de se retrouver en ligne (serveur Discord actif, entraide, partage) et dans le réel à travers des sorties régulières, événements conviviaux et rencontres en Touraine.",
-    logo: '/assets/logos/lestourangeaux.svg?v=2',
+    logo: '/assets/logos/lestourangeaux.svg?v=3',
     video: '/assets/videos/lestourangeaux.webm',
     lien: '/projets/lestourangeaux',
     site: 'https://lestourangeaux.fr',
@@ -253,7 +253,7 @@ const transitionVariants = [
 ];
 ---
 
-<Base sansNav={true} titre="Portfolio" description="Tom Bigot — Portfolio d'ingénierie, systèmes embarqués, drones FPV & développement logiciel.">
+<Base sansNav={true} titre="Télépilote FPV, projectionniste et développeur à Tours" description="Tom Bigot, à Tours : prises de vue en drone FPV, projection de cinéma numérique et développement de sites et d’applications. Projets, disponibilités et contact.">
   <!-- ================= ACCUEIL VIDÉO PLEIN FORMAT ÉVÉNEMENTIEL & AUDIOVISUEL ================= -->
   <!-- Décors de saison et de fête, par-dessus la vidéo : voir public/saisons.js. -->
   <link rel="stylesheet" href="/saisons.css" />
@@ -268,6 +268,12 @@ const transitionVariants = [
       <div class="video-drone" id="videoDrone" data-video="oM3K4wWZh_I" data-debut="1" data-fin="61"></div>
       <div class="video-overlay"></div>
     </div>
+    <!-- YouTube peut poser des traceurs : la vidéo ne se charge qu'après un oui, et le choix se reprend d'un clic. -->
+    <div class="video-choix" id="videoChoix" hidden>
+      <p>Voir le vol en fond d’écran&nbsp;? La vidéo vient de YouTube, qui peut déposer des traceurs. <a href="/mentions-legales/#cookies">En savoir plus</a></p>
+      <button type="button" data-video-oui>Lancer</button><button type="button" data-video-non>Non merci</button>
+    </div>
+    <button type="button" class="video-arret" id="videoArret" hidden>Arrêter la vidéo</button>
 
     <div class="hero-content">
       <!-- Portrait en incrustation naturelle (fondu vaporeux sans contour artificiel) -->
@@ -932,7 +938,11 @@ const transitionVariants = [
     function initVideoDrone(hero: HTMLElement) {
       const boite = document.getElementById('videoDrone');
       const economie = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-      if (!boite || economie) return;
+      const choix = document.getElementById('videoChoix'), arret = document.getElementById('videoArret');
+      // Sur téléphone, l'image fixe suffit : pas de vidéo, donc rien à demander.
+      if (!boite || !choix || !arret || economie || matchMedia('(max-width: 700px)').matches) return;
+      const lire = () => { try { return localStorage.getItem('tb.video'); } catch { return null; } };
+      const garder = (v: string) => { try { localStorage.setItem('tb.video', v); } catch { /* stockage indisponible : on redemandera */ } };
       const { video = '', debut = '0', fin = '0' } = boite.dataset;
       const origine = 'https://www.youtube-nocookie.com';
       let cadre: HTMLIFrameElement | null = null;
@@ -978,8 +988,16 @@ const transitionVariants = [
           commander(visible ? 'playVideo' : 'pauseVideo');
         }, { threshold: 0.1 }).observe(hero);
       };
-      if (document.readyState === 'complete') poser();
-      else window.addEventListener('load', poser, { once: true });
+      const lancer = () => {
+        choix.hidden = true; arret.hidden = false;
+        if (document.readyState === 'complete') poser();
+        else window.addEventListener('load', poser, { once: true });
+      };
+      choix.querySelector('[data-video-oui]')!.addEventListener('click', () => { garder('oui'); lancer(); });
+      choix.querySelector('[data-video-non]')!.addEventListener('click', () => { garder('non'); choix.hidden = true; });
+      arret.addEventListener('click', () => { garder('non'); cadre?.remove(); cadre = null; boite.classList.remove('joue'); clearTimeout(montre); montre = 0; arret.hidden = true; });
+      if (lire() === 'oui') lancer();
+      else if (lire() !== 'non') choix.hidden = false;
     }
 
     function initPage() {
@@ -1407,6 +1425,45 @@ const transitionVariants = [
     height: 100%;
     border: 0;
   }
+
+  .video-choix,
+  .video-arret {
+    position: absolute;
+    left: clamp(16px, 3vw, 40px);
+    bottom: clamp(16px, 3vw, 32px);
+    z-index: 4;
+    font: 400 15px/1.45 var(--font);
+    color: #fff;
+  }
+  .video-choix {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    max-width: 330px;
+    padding: 14px 16px;
+    border: 2px dashed rgba(255, 255, 255, 0.55);
+    border-radius: 12px;
+    background: #000;
+    text-align: left;
+  }
+  .video-choix[hidden],
+  .video-arret[hidden] { display: none; }
+  .video-choix p { margin: 0; width: 100%; }
+  .video-choix a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+  .video-choix button,
+  .video-arret {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 2px dashed rgba(255, 255, 255, 0.55);
+    border-radius: 15px;
+    background: #000;
+    color: #fff;
+    font: 700 15px/1 var(--font);
+    cursor: pointer;
+  }
+  .video-choix button:hover,
+  .video-arret:hover { border-style: solid; border-color: #fff; }
 
   .video-overlay {
     position: absolute;

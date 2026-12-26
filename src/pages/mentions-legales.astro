@@ -2,54 +2,64 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base titre="Mentions Légales" description="Mentions légales du site tom-bigot.fr.">
+<Base titre="Mentions légales et vie privée" description="Éditeur, hébergeur, données gardées et durées, vos droits, cookies et conditions du site tom-bigot.fr.">
   <div class="prose-screen">
     <header class="page-head">
-      <span class="etiquette">INFORMATIONS LÉGALES</span>
       <h1 class="page-title">MENTIONS LÉGALES</h1>
-      <p class="page-subtitle">Informations relatives à l'éditeur et à l'hébergement du site tom-bigot.fr.</p>
+      <p class="page-subtitle">Qui édite ce site, ce qu’il garde de vous, et comment l’effacer.</p>
     </header>
 
-    <article class="prose-card">
-      <h2>1. ÉDITEUR DU SITE</h2>
-      <p>
-        Le site <strong>tom-bigot.fr</strong> est édité par Tom Bigot, développeur et créateur technique indépendant.
-      </p>
-      <p>
-        <strong>Contact :</strong> <a href="mailto:contact@tom-bigot.fr">contact@tom-bigot.fr</a>
-      </p>
+    <article class="prose-card" id="editeur">
+      <h2>Éditeur</h2>
+      <dl class="faits">
+        <div><dt>Entreprise</dt><dd>Tom Bigot EI</dd></div>
+        <div><dt>Statut</dt><dd>Entrepreneur individuel (micro-entreprise)</dd></div>
+        <div><dt>Siège</dt><dd>100 Route des Moulins, 37360 Sonzay, France</dd></div>
+        <div><dt>Téléphone</dt><dd><a href="tel:+33699414262">06 99 41 42 62</a></dd></div>
+        <div><dt>Email</dt><dd><a href="mailto:contact@tom-bigot.fr">contact@tom-bigot.fr</a></dd></div>
+        <div><dt>SIRET</dt><dd>903 039 907 00014</dd></div>
+        <div><dt>Registre</dt><dd>Inscrit au Registre national des entreprises (RNE), SIREN 903 039 907</dd></div>
+        <div><dt>TVA</dt><dd>Non applicable, article 293 B du CGI</dd></div>
+        <div><dt>Directeur de la publication</dt><dd>Tom Bigot</dd></div>
+      </dl>
     </article>
 
-    <article class="prose-card">
-      <h2>2. HÉBERGEMENT</h2>
-      <p>
-        Le site est hébergé par la société <strong>OVH SAS</strong> :<br />
-        2 rue Kellermann — 59100 Roubaix — France<br />
-        Site web : <a href="https://www.ovhcloud.com" target="_blank" rel="noopener noreferrer">www.ovhcloud.com</a>
-      </p>
+    <article class="prose-card" id="hebergeur">
+      <h2>Hébergeur</h2>
+      <dl class="faits">
+        <div><dt>Société</dt><dd>OVH SAS</dd></div>
+        <div><dt>Siège</dt><dd>2 rue Kellermann, 59100 Roubaix, France</dd></div>
+        <div><dt>Téléphone</dt><dd>1007 depuis la France, +33 9 72 10 10 07</dd></div>
+        <div><dt>Site</dt><dd><a href="https://www.ovhcloud.com">ovhcloud.com</a></dd></div>
+      </dl>
     </article>
 
-    <article class="prose-card">
-      <h2>3. PROPRIÉTÉ INTELLECTUELLE & CRÉDITS</h2>
-      <p>
-        L'ensemble des textes, marques, logos et réalisations présentés sur ce site appartiennent à leurs auteurs respectifs.
-      </p>
-      <p>
-        Typographie : <strong>Glacial Indifference</strong> par Alfredo Marco Pradil.
-      </p>
+    <article class="prose-card" id="donnees">
+      <h2>Vos données</h2>
+      <p>Le responsable est Tom Bigot. Le site n’a ni publicité, ni mesure d’audience, et rien n’est vendu.</p>
+      <p><strong>Demande de dates.</strong> Le nom, la structure, l’email, le téléphone et le message envoyés depuis <a href="/agenda/">mes disponibilités</a> servent seulement à vous répondre, à votre demande. Ils sont effacés six mois après la dernière date demandée.</p>
+      <p><strong>Email.</strong> Votre message est gardé le temps de l’échange et de ses suites, trois ans au plus sans nouveau contact, dix ans pour ce qui touche à une facture.</p>
+      <p><strong>Hébergeur.</strong> OVH garde un journal technique des visites, avec l’adresse IP, pour la sécurité et ses obligations légales. Tout est stocké en France.</p>
+      <p><strong>Vos droits.</strong> Vous pouvez demander à consulter, corriger, récupérer ou effacer vos données, ou vous opposer à leur usage, à <a href="mailto:contact@tom-bigot.fr">contact@tom-bigot.fr</a>. Vous avez une réponse sous un mois. En cas de désaccord, vous pouvez saisir <a href="https://www.cnil.fr/fr/plaintes">la CNIL</a>.</p>
     </article>
 
-    <article class="prose-card">
-      <h2>4. DONNÉES PERSONNELLES & COOKIES</h2>
-      <p>
-        Ce site ne collecte aucune donnée personnelle à des fins publicitaires.
-      </p>
-      <p>
-        <strong>Demandes de dates :</strong> le nom, la structure, l'email, le téléphone et le message envoyés depuis la page des disponibilités servent seulement à répondre à la demande. Ils sont effacés six mois après la dernière date demandée. Pour les faire effacer plus tôt, écrivez à <a href="mailto:contact@tom-bigot.fr">contact@tom-bigot.fr</a>.
-      </p>
-      <p>
-        <strong>Vidéo d'accueil :</strong> elle est diffusée par YouTube, depuis son adresse sans cookie (youtube-nocookie.com). YouTube reçoit alors l'adresse IP du visiteur.
-      </p>
+    <article class="prose-card" id="cookies">
+      <h2>Cookies et vidéo</h2>
+      <p>Le site ne dépose aucun cookie de pistage. Votre navigateur garde seulement vos choix&nbsp;: l’arrêt des animations, et votre réponse pour la vidéo de l’accueil.</p>
+      <p><strong>Vidéo de l’accueil.</strong> Elle est chez YouTube (Google), qui reçoit alors votre adresse IP et peut lire ou écrire des informations sur votre appareil. Elle ne se charge donc que si vous l’acceptez, et jamais sur téléphone.</p>
+      <p class="choix-video"><span id="etat-video">Vous n’avez pas encore choisi.</span> <button type="button" class="nav-pill" id="oublier-video" hidden>Changer mon choix</button></p>
+    </article>
+
+    <article class="prose-card" id="conditions">
+      <h2>Conditions</h2>
+      <p>Le site présente le travail de Tom Bigot. Il est gratuit et fourni tel quel. Une demande de dates n’engage personne&nbsp;: une prestation commence avec un devis accepté, selon les <a href="https://seeworld.fr/cgv.html">conditions de vente</a>.</p>
+    </article>
+
+    <article class="prose-card" id="contenus">
+      <h2>Contenus et crédits</h2>
+      <p>Les textes, photos, vidéos et logos appartiennent à Tom Bigot, sauf mention contraire. Demandez avant de les réutiliser. Les marques et projets cités restent à leurs propriétaires.</p>
+      <p>Police de caractères&nbsp;: Glacial Indifference, d’Alfredo Marco Pradil, licence libre OFL.</p>
+      <p>Mises à jour le 26 décembre 2026.</p>
     </article>
 
     <div class="retour-bar">
@@ -58,7 +68,25 @@ import Base from '../layouts/Base.astro';
   </div>
 </Base>
 
+<script>
+  // Le même choix que sur l'accueil (index.astro) : on peut le retirer aussi facilement qu'on l'a donné.
+  const etat = document.getElementById('etat-video')!, bouton = document.getElementById('oublier-video')!;
+  const lire = () => { try { return localStorage.getItem('tb.video'); } catch { return null; } };
+  const dire = () => { const c = lire(); etat.textContent = c === 'oui' ? 'Vous avez accepté la vidéo.' : c === 'non' ? 'Vous avez refusé la vidéo.' : 'Vous n’avez pas encore choisi : elle ne se charge pas.'; bouton.hidden = !c; };
+  bouton.addEventListener('click', () => { try { localStorage.removeItem('tb.video'); } catch { /* stockage indisponible */ } dire(); });
+  dire();
+</script>
+
 <style>
+  .faits { margin: 0; font: 400 15px/1.5 var(--font); }
+  .faits > div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 4px 20px; padding: 9px 0; border-top: 2px dashed var(--dash); }
+  .faits > div:first-child { border-top: 0; }
+  .faits dt { font-weight: 700; }
+  .faits dd { margin: 0; overflow-wrap: anywhere; }
+  .choix-video { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; }
+  .choix-video [hidden] { display: none; }
+  @media (max-width: 560px) { .faits > div { grid-template-columns: minmax(0, 1fr); } }
+
   .prose-screen {
     flex: 1;
     width: 100%;
@@ -118,7 +146,7 @@ import Base from '../layouts/Base.astro';
 
   .prose-card p {
     margin: 0;
-    font: 400 13px/1.6 var(--font);
+    font: 400 16px/1.6 var(--font);
     color: rgba(0, 0, 0, 0.85);
   }
 

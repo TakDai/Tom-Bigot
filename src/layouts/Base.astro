@@ -22,7 +22,7 @@ interface Props {
 
 const {
   titre,
-  description = 'Tom Bigot — Développeur, créateur technique & ingénieur systèmes. Portfolio et blog technique.',
+  description = 'Tom Bigot, à Tours : drone FPV, projection de cinéma et développement. Projets, blog et disponibilités.',
   sansNav = false,
   image = '/assets/tom-bigot-full.jpg?v=3',
   type = 'website',
@@ -32,7 +32,8 @@ const {
   couleur,
 } = Astro.props;
 
-const urlPage = new URL(Astro.url.pathname, Astro.site).href;
+// Une seule adresse par page, avec la barre finale, comme dans le plan du site.
+const urlPage = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
 const urlImage = new URL(image, Astro.site).href;
 const personne = {
   '@type': 'Person',
@@ -72,7 +73,7 @@ const donnees = [
   ...(jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : []),
 ];
 
-const titreComplet = titre ? `${titre} — Tom Bigot` : 'TOM BIGOT — Portfolio & Blog';
+const titreComplet = titre ? `${titre} | Tom Bigot` : 'Tom Bigot, portfolio et blog';
 const chemin = Astro.url.pathname;
 ---
 
@@ -144,7 +145,9 @@ const chemin = Astro.url.pathname;
         <span class="foot-sep">&bull;</span>
         <a href="mailto:contact@tom-bigot.fr">contact@tom-bigot.fr</a>
         <span class="foot-sep">&bull;</span>
-        <a href="/mentions-legales">Mentions</a>
+        <a href="/mentions-legales/">Mentions légales</a>
+        <span class="foot-sep">&bull;</span>
+        <a href="/mentions-legales/#cookies">Cookies</a>
       </div>
     </footer>
   </body>
