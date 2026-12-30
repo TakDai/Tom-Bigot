@@ -1,0 +1,46 @@
+---
+import { informationsSite } from '../data/informationsSite';
+---
+
+<nav class="liens-informations" aria-label="Informations et assistance">
+  {informationsSite.map(({ libelle, href }) => <a href={href}>{libelle}</a>)}
+</nav>
+
+<style>
+  .liens-informations {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 20px;
+    font: 700 14px/1.4 var(--font);
+    letter-spacing: 0.04em;
+    text-transform: none;
+  }
+
+  .liens-informations a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  .liens-informations a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .liens-informations a:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  @media (max-width: 640px) {
+    .liens-informations {
+      justify-content: center;
+      gap: 0 16px;
+    }
+  }
+</style>

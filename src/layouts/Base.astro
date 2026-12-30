@@ -1,6 +1,7 @@
 ---
 import '../styles/global.css';
 import '../styles/couleurs.css';
+import LiensInformations from '../components/LiensInformations.astro';
 
 interface Props {
   titre?: string;
@@ -132,7 +133,7 @@ const chemin = Astro.url.pathname;
         <span class="foot-sep">&bull;</span>
         <span>&copy; {new Date().getFullYear()}</span>
       </div>
-      <div class="foot-links">
+      <nav class="foot-links" aria-label="Navigation du portfolio">
         <a href="/#projets">Projets</a>
         <span class="foot-sep">&bull;</span>
         <a href="/#actualites">Actualités</a>
@@ -144,11 +145,8 @@ const chemin = Astro.url.pathname;
         <a href="https://github.com/TakDai" target="_blank" rel="noopener noreferrer">GitHub</a>
         <span class="foot-sep">&bull;</span>
         <a href="mailto:contact@tom-bigot.fr">contact@tom-bigot.fr</a>
-        <span class="foot-sep">&bull;</span>
-        <a href="/mentions-legales/">Mentions légales</a>
-        <span class="foot-sep">&bull;</span>
-        <a href="/mentions-legales/#cookies">Cookies</a>
-      </div>
+      </nav>
+      <LiensInformations />
     </footer>
   </body>
 </html>
@@ -236,9 +234,9 @@ const chemin = Astro.url.pathname;
     border-top: 2px dashed var(--dash);
     padding: 18px clamp(16px, 3vw, 36px);
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
     font: 700 11px var(--font);
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -277,6 +275,7 @@ const chemin = Astro.url.pathname;
     align-items: center;
     gap: 12px;
     flex-wrap: wrap;
+    font-size: 13px;
   }
 
   .foot-sep {
@@ -304,6 +303,8 @@ const chemin = Astro.url.pathname;
       flex-direction: column;
       gap: 10px;
       text-align: center;
+      align-items: center;
     }
+    .foot-links { justify-content: center; }
   }
 </style>
